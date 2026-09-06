@@ -278,6 +278,37 @@ the most transferable thing the modelling exercise produced.
 
 ---
 
+## Scope: a task taxonomy
+
+The literature pools tasks of very different difficulty under "stress detection".
+We distinguish three, and **every claim here is scoped to task C**.
+
+| | Task | True effect | Protocol-inflation risk | This work |
+|---|---|---|---|---|
+| **A** | Acute laboratory detection (induced stressor) | Large | Low | does **not** apply |
+| **B** | Same-moment in-the-wild detection | Small–moderate | Moderate | partially |
+| **C** | **Next-day in-the-wild forecasting** | Near zero for wearables | **Severe** | **all claims** |
+
+This is not rhetorical. WESAD — the canonical task-A benchmark — reports ~93%
+under *both* subject-wise and 10-fold validation. That is not a counterexample to
+our argument but a **prediction** of it, which we verify by simulation
+(`table58`, `fig34`; ICC fixed at the measured 0.319):
+
+| True effect (SD) | 10-fold | LOSO | Inflation | % spurious |
+|---|---|---|---|---|
+| **0.00** | 0.580 | 0.472 | **+0.108** | **135%** |
+| 0.20 | 0.649 | 0.568 | +0.081 | 54% |
+| 0.50 | 0.823 | 0.777 | +0.046 | 14% |
+| **1.00** | 0.967 | 0.952 | **+0.014** | **3%** |
+| ≥2.00 | 1.000 | 1.000 | 0.000 | 0% |
+
+**Protocol error is harmless where the effect is strong and fatal where it is
+weak.** A meta-analysis pooling both inherits the artifact from its weakest
+studies while appearing corroborated by its strongest. We make no claim that
+wearables fail at acute laboratory detection — the evidence is that they succeed.
+
+---
+
 ## Dataset
 
 Garcia-Ceja, E., Alvarado-Uribe, J., Escamilla-Ambrosio, P. J., Lara, A.,
@@ -316,6 +347,7 @@ python main.py --task classification --experiment all   # full pipeline (~18 min
 | `run_harp.py` | HARP ablation ladder on the level task |
 | `run_lifesnaps.py` | External validation on the LifeSnaps cohort |
 | `run_novelty.py` | Predictability budget, identity-leakage demo, reporting standard |
+| `run_taxonomy.py` | Task taxonomy and the inflation-vs-effect-size simulation |
 
 CLI flags for `main.py`: `--task {classification,regression}`,
 `--experiment {self_report,wearable,multimodal,all}`,
@@ -405,6 +437,34 @@ sequential ramp; correlations use a diverging map with a neutral midpoint. Every
 multi-series figure carries a legend and direct value labels. No dual y-axes.
 
 ---
+
+
+---
+
+## The `persistence-check` package
+
+The reporting standard is shipped as an installable diagnostic so it can be
+adopted rather than merely recommended:
+
+```bash
+pip install -e .
+```
+```python
+from persistence_check import persistence_report, identity_leakage_check
+persistence_report(df, "stress", "participant_id", "date", bins=(-0.001, 33, 66, 100))
+identity_leakage_check(X, y, groups)      # gap > 0.15 AUC => severe
+```
+```bash
+persistence-check data.csv --value stress --group pid --time date
+```
+
+Validated against this study's own results: on the real SSAQS wearable features
+`identity_leakage_check` returns **AUC 0.824 (k-fold) vs 0.568 (LOSO), gap
++0.256, verdict SEVERE**.
+
+## Manuscript
+
+The full paper is in [`MANUSCRIPT.md`](MANUSCRIPT.md).
 
 ## Reproducibility
 
