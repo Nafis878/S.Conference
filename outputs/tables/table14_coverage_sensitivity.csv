@@ -1,0 +1,4 @@
+coverage_tier,n,n_positive,base_rate,n_participants,auc_self_report,auc_wearable,auc_multimodal,wearable_gain_vs_chance
+all days (main cohort),1756,136,0.0774,31,0.7663,0.5923,0.7679,0.0923
+<=2 families missing,1278,112,0.0876,31,0.751,0.5555,0.7209,0.0555
+complete sensor days,890,82,0.0921,31,0.7431,0.5369,0.7116,0.0369

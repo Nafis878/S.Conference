@@ -1,0 +1,4 @@
+method,accuracy,f1_weighted,mcc,kappa,auc
+Persistence (phi=1),0.6659,0.667,0.4137,0.4137,
+HARP-C (self-report),0.6498,0.6383,0.3536,0.3503,0.7871
+HARP-C (multimodal),0.6347,0.6245,0.3276,0.3248,0.7739

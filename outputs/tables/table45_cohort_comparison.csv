@@ -1,0 +1,4 @@
+cohort,n_participants,device,device_class,has_EDA,has_BVP_raw,sampling,target,setting,role
+SSAQS,31,Fitbit Inspire 3,consumer wrist,False,False,daily aggregates,self-reported stress 0-100,"in the wild, one semester",primary
+LifeSnaps,49,Fitbit Sense,consumer wrist,False,False,daily aggregates,SEMA TENSE/ANXIOUS binary,"in the wild, 4 months","replication 1 - different device, population, instrument"
+CAN-STRESS,82,Empatica E4,RESEARCH-GRADE wrist,True,True,"high-resolution continuous (EDA 4Hz, BVP 64Hz)",self-reported stress 0-9,"in the wild, daily activities","replication 2 - different DEVICE CLASS, includes electrodermal activity"

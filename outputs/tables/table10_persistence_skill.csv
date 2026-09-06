@@ -1,0 +1,4 @@
+task,description,n,base_rate,persistence_accuracy,persistence_auc,persistence_recall_on_positives,note
+spike,"Stress spike onset: today < 67, does tomorrow reach >= 67?",1756,0.0774,0.9226,0.5,0.0,"persistence is constant on this task, so it never identifies a single positive case"
+direction,Direction of change: does stress rise tomorrow?,2053,0.4676,0.5324,0.5,0.0,"persistence is constant on this task, so it never identifies a single positive case"
+recovery,"Recovery: today >= 67, does tomorrow fall below 67?",297,0.4512,0.5488,0.5,0.0,"persistence is constant on this task, so it never identifies a single positive case"

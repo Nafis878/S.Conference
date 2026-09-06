@@ -1,0 +1,4 @@
+experiment,model,n_features,accuracy,f1_weighted,auc_roc_ovr_weighted,mcc,kappa,balanced_accuracy,loso_fold_mean,loso_fold_std,wilcoxon_p_vs_exp1,significance
+self_report,SVM-RBF,30,0.6522,0.6537,0.7865,0.3933,0.3932,0.6045,0.6454,0.1757,,reference
+wearable,RandomForest,77,0.51,0.488,0.5552,0.0797,0.0784,0.3724,0.5191,0.2343,0.0111,significant (d=-0.49)
+multimodal,RandomForest,117,0.6566,0.6542,0.7929,0.3897,0.3895,0.5883,0.6555,0.1806,0.399,n.s. (d=0.19)

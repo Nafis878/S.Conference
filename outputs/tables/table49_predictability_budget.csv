@@ -1,0 +1,4 @@
+component,share_pct,reachable_under_LOSO,reachable_under_kfold
+Between-person (who the participant is),33.3,No - a held-out participant's mean is unknown,YES - same participant appears in training
+Within-person autocorrelation (persistence),10.4,Yes - needs no model at all,Yes
+Unexplained day-to-day variation,56.3,Only this is available to a wearable signal,Same

@@ -1,0 +1,29 @@
+characteristic,value
+Participants (total),35
+Participants with Fitbit data,32
+Participants in modelling cohort,31
+Universities,2
+Courses,3
+Participant-days with questionnaire,3132
+Participant-days in modelling cohort,2053
+Collection period,2025-02-14 to 2025-07-09
+Median days per participant,103.0
+Mean self-reported stress (0-100),33.23
+SD self-reported stress,25.69
+Mean self-reported anxiety (0-100),34.38
+Between-participant SD of mean stress,16.87
+Features - Self-Report only (Group A),30
+Features - Wearable / Physiological only (Group B),77
+Features - Multimodal fusion (Group C = A + B + cross-modal),117
+Coverage - HRV (% of Fitbit-user days),54.5
+Coverage - Sleep (% of Fitbit-user days),50.2
+Coverage - Steps (% of Fitbit-user days),73.9
+Coverage - Activity (% of Fitbit-user days),74.9
+Coverage - SpO2 (% of Fitbit-user days),64.5
+Coverage - Fitbit stress score (% of Fitbit-user days),40.0
+Class Low (absolute scheme),1189 (57.9%)
+Class Medium (absolute scheme),565 (27.5%)
+Class High (absolute scheme),299 (14.6%)
+Class Low (personalized scheme),645 (31.4%)
+Class Medium (personalized scheme),669 (32.6%)
+Class High (personalized scheme),739 (36.0%)

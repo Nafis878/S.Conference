@@ -1,0 +1,8 @@
+method,accuracy,f1_weighted,mcc,kappa
+Persistence (phi=1),0.6659,0.667,0.4137,0.4137
+Baseline RF (multimodal) + argmax,0.6663,0.6384,0.368,0.3507
+Baseline RF (multimodal) + prior-matched,0.5226,0.5223,0.1581,0.1581
+HARP-C (self-report) + argmax,0.6498,0.6383,0.3536,0.3503
+HARP-C (self-report) + prior-matched,0.5032,0.5028,0.1237,0.1237
+HARP-C (multimodal) + argmax,0.6347,0.6245,0.3276,0.3248
+HARP-C (multimodal) + prior-matched,0.5007,0.5004,0.1194,0.1194

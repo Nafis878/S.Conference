@@ -1,0 +1,13 @@
+task,candidate,auc_candidate,auc_self_report,auc_difference,delong_p,significant,verdict,smote
+spike,wearable,0.5854,0.7654,-0.18,0.0,True,self_report significantly better,True
+spike,multimodal,0.726,0.7654,-0.0394,0.03801,True,self_report significantly better,True
+direction,wearable,0.5221,0.7308,-0.2087,0.0,True,self_report significantly better,True
+direction,multimodal,0.7137,0.7308,-0.0171,0.01716,True,self_report significantly better,True
+recovery,wearable,0.6268,0.7493,-0.1226,0.00325,True,self_report significantly better,True
+recovery,multimodal,0.7653,0.7493,0.0159,0.39341,False,no significant difference,True
+spike,wearable,0.5923,0.7772,-0.1849,0.0,True,self_report significantly better,False
+spike,multimodal,0.7679,0.7772,-0.0093,0.5964,False,no significant difference,False
+direction,wearable,0.5306,0.7286,-0.198,0.0,True,self_report significantly better,False
+direction,multimodal,0.7143,0.7286,-0.0143,0.05166,False,no significant difference,False
+recovery,wearable,0.5802,0.7354,-0.1552,0.0008,True,self_report significantly better,False
+recovery,multimodal,0.7518,0.7354,0.0164,0.43788,False,no significant difference,False

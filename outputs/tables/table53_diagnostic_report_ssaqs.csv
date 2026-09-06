@@ -1,0 +1,2 @@
+n_observations,n_participants,var_between,var_within,icc,median_ar1_phi,persistence_accuracy,persistence_f1,persistence_mcc,majority_accuracy,majority_class,minimum_detectable_auc_gain
+1826,31,213.3846,456.0933,0.3187,0.3342,0.6627,0.6631,0.4078,0.5767,Low,0.02

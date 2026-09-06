@@ -1,0 +1,7 @@
+comparison,n,mean_a,mean_b,mean_diff,wilcoxon_p,ttest_p,cohens_d,significant
+Baseline RF (multimodal) + argmax,31,0.6643,0.6675,0.0031,0.517,0.8513,0.034,False
+Baseline RF (multimodal) + prior-matched,31,0.6643,0.5109,-0.1534,0.0,0.0,-0.9173,True
+HARP-C (self-report) + argmax,31,0.6643,0.6494,-0.015,0.4945,0.3549,-0.1688,False
+HARP-C (self-report) + prior-matched,31,0.6643,0.4829,-0.1815,0.0,0.0,-1.0842,True
+HARP-C (multimodal) + argmax,31,0.6643,0.6358,-0.0285,0.285,0.1452,-0.2686,False
+HARP-C (multimodal) + prior-matched,31,0.6643,0.4826,-0.1817,0.0,0.0,-1.1595,True

@@ -1,0 +1,4 @@
+modality,total_mean_abs_shap,avg_mean_abs_shap,n_features,pct_of_total
+Self-Report,0.2048,0.0068,30,50.7488
+Wearable,0.1216,0.0016,77,30.1391
+Cross-Modal,0.0771,0.0077,10,19.1121

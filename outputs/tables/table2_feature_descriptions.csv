@@ -1,0 +1,118 @@
+feature,modality,description
+x_awareness_gap,Cross-Modal,|self-reported stress - device stress| (awareness gap)
+x_awareness_gap_signed,Cross-Modal,Signed self-report minus device stress
+x_fitbit_stress_aligned,Cross-Modal,Fitbit score flipped to a higher=more-stressed axis
+x_gap_roll7,Cross-Modal,7-day mean awareness gap - 7-day moving average
+x_hrv_per_anxiety,Cross-Modal,RMSSD per unit anxiety
+x_hrv_x_stress,Cross-Modal,RMSSD x self-reported stress
+x_poor_sleep_high_stress,Cross-Modal,Sleep deficit x self-reported stress
+x_self_fitbit_corr7,Cross-Modal,7-day rolling correlation of self-report and device
+x_sleep_x_stress,Cross-Modal,Sleep score x self-reported stress
+x_steps_x_stress,Cross-Modal,Step volume x self-reported stress
+cal_days_into_term,Self-Report,Days elapsed since term start
+cal_days_to_term_end,Self-Report,Days remaining until term end (exam proximity)
+cal_dow,Self-Report,Day of week (0=Mon)
+cal_is_weekend,Self-Report,Weekend indicator
+cal_semester,Self-Report,Semester number of the participant's course
+cal_term_progress,Self-Report,Fraction of the term elapsed
+cal_tomorrow_is_class_day,Self-Report,Target day falls on a scheduled class day
+sr_answer_hour,Self-Report,Local clock hour the questionnaire was answered
+sr_anxiety,Self-Report,Self-reported anxiety on day t (0-100)
+sr_anxiety_dev_from_own_mean,Self-Report,Self-reported anxiety on day t (0-100) - deviation from the participant's expanding mean
+sr_anxiety_roll3_mean,Self-Report,Self-reported anxiety on day t (0-100) - 3-day moving average
+sr_anxiety_roll3_std,Self-Report,Self-reported anxiety on day t (0-100) - 3-day moving SD
+sr_anxiety_roll7_mean,Self-Report,Self-reported anxiety on day t (0-100) - 7-day moving average
+sr_anxiety_roll7_std,Self-Report,Self-reported anxiety on day t (0-100) - 7-day moving SD
+sr_anxiety_z_own,Self-Report,Self-reported anxiety on day t (0-100) - within-participant expanding z-score
+sr_days_since_last_report,Self-Report,Days since previous questionnaire
+sr_delta_anxiety,Self-Report,Self-reported anxiety on day t (0-100) - day-over-day change
+sr_delta_stress,Self-Report,Self-reported stress on day t (0-100) - day-over-day change
+sr_response_latency_s,Self-Report,Seconds taken to complete the questionnaire
+sr_stress,Self-Report,Self-reported stress on day t (0-100)
+sr_stress_anxiety_diff,Self-Report,Stress minus anxiety
+sr_stress_anxiety_product,Self-Report,Stress x anxiety interaction (scaled)
+sr_stress_anxiety_ratio,Self-Report,Stress / (anxiety+1) ratio
+sr_stress_dev_from_own_mean,Self-Report,Self-reported stress on day t (0-100) - deviation from the participant's expanding mean
+sr_stress_roll3_mean,Self-Report,Self-reported stress on day t (0-100) - 3-day moving average
+sr_stress_roll3_std,Self-Report,Self-reported stress on day t (0-100) - 3-day moving SD
+sr_stress_roll7_mean,Self-Report,Self-reported stress on day t (0-100) - 7-day moving average
+sr_stress_roll7_std,Self-Report,Self-reported stress on day t (0-100) - 7-day moving SD
+sr_stress_volatility7,Self-Report,7-day standard deviation of stress
+sr_stress_z_own,Self-Report,Self-reported stress on day t (0-100) - within-participant expanding z-score
+act_act_intensity_delta,Wearable,Mean activity-band intensity (0-3) - day-over-day change
+act_act_intensity_roll3,Wearable,Mean activity-band intensity (0-3) - 3-day moving average
+act_act_intensity_roll7,Wearable,Mean activity-band intensity (0-3) - 7-day moving average
+act_act_intensity_z_own,Wearable,Mean activity-band intensity (0-3) - within-participant expanding z-score
+act_intensity_index,Wearable,Mean activity-band intensity (0-3)
+act_lightly_active_min,Wearable,Lightly active minutes / share
+act_lightly_active_pct,Wearable,Lightly active minutes / share
+act_missing,Wearable,Binary indicator: sensor family absent that day
+act_moderately_active_min,Wearable,Moderately active minutes / share
+act_moderately_active_pct,Wearable,Moderately active minutes / share
+act_sedentary_min,Wearable,Sedentary activity minutes / share
+act_sedentary_pct,Wearable,Sedentary activity minutes / share
+act_very_active_min,Wearable,Very active minutes / share
+act_very_active_pct,Wearable,Very active minutes / share
+act_wear_minutes,Wearable,Total minutes the device was worn
+fbs_failed_rate,Wearable,Share of the participant's failed stress calculations
+fbs_fbs_score_delta,Wearable,Fitbit stress-management score - day-over-day change
+fbs_fbs_score_roll3,Wearable,Fitbit stress-management score - 3-day moving average
+fbs_fbs_score_roll7,Wearable,Fitbit stress-management score - 7-day moving average
+fbs_fbs_score_z_own,Wearable,Fitbit stress-management score - within-participant expanding z-score
+fbs_missing,Wearable,Binary indicator: sensor family absent that day
+fbs_stress_score,Wearable,Fitbit stress-management score (failed rows removed)
+hrv_coverage_mean,Wearable,HRV measurement coverage quality
+hrv_high_frequency_mean,Wearable,HRV high-frequency power
+hrv_high_frequency_std,Wearable,HRV high-frequency power
+hrv_hrv_lfhf_delta,Wearable,LF/HF ratio (sympathovagal balance) - day-over-day change
+hrv_hrv_lfhf_roll3,Wearable,LF/HF ratio (sympathovagal balance) - 3-day moving average
+hrv_hrv_lfhf_roll7,Wearable,LF/HF ratio (sympathovagal balance) - 7-day moving average
+hrv_hrv_lfhf_z_own,Wearable,LF/HF ratio (sympathovagal balance) - within-participant expanding z-score
+hrv_hrv_rmssd_delta,Wearable,Nightly RMSSD heart-rate variability (ms) - day-over-day change
+hrv_hrv_rmssd_roll3,Wearable,Nightly RMSSD heart-rate variability (ms) - 3-day moving average
+hrv_hrv_rmssd_roll7,Wearable,Nightly RMSSD heart-rate variability (ms) - 7-day moving average
+hrv_hrv_rmssd_z_own,Wearable,Nightly RMSSD heart-rate variability (ms) - within-participant expanding z-score
+hrv_lf_hf_mean,Wearable,LF/HF ratio (sympathovagal balance)
+hrv_lf_hf_std,Wearable,LF/HF ratio (sympathovagal balance)
+hrv_low_frequency_mean,Wearable,HRV low-frequency power
+hrv_low_frequency_std,Wearable,HRV low-frequency power
+hrv_missing,Wearable,Binary indicator: sensor family absent that day
+hrv_rmssd_count,Wearable,Nightly RMSSD heart-rate variability (ms)
+hrv_rmssd_max,Wearable,Nightly RMSSD heart-rate variability (ms)
+hrv_rmssd_mean,Wearable,Nightly RMSSD heart-rate variability (ms)
+hrv_rmssd_min,Wearable,Nightly RMSSD heart-rate variability (ms)
+hrv_rmssd_std,Wearable,Nightly RMSSD heart-rate variability (ms)
+oxy_missing,Wearable,Binary indicator: sensor family absent that day
+oxy_n_readings,Wearable,Number of valid SpO2 readings
+oxy_oxy_spo2_delta,Wearable,Nocturnal SpO2 (%) - day-over-day change
+oxy_oxy_spo2_roll3,Wearable,Nocturnal SpO2 (%) - 3-day moving average
+oxy_oxy_spo2_roll7,Wearable,Nocturnal SpO2 (%) - 7-day moving average
+oxy_oxy_spo2_z_own,Wearable,Nocturnal SpO2 (%) - within-participant expanding z-score
+oxy_pct_below_90,Wearable,Share of night below 90% saturation
+oxy_spo2_mean,Wearable,Mean nocturnal SpO2 (%)
+oxy_spo2_min,Wearable,Minimum nocturnal SpO2 (%)
+oxy_spo2_std,Wearable,SpO2 variability across the night
+slp_deep_minutes,Wearable,Minutes of deep sleep
+slp_missing,Wearable,Binary indicator: sensor family absent that day
+slp_n_records,Wearable,Number of sleep records that night
+slp_onset_hour,Wearable,Sleep onset clock time (night-centred)
+slp_overall_score,Wearable,Fitbit nightly sleep score (0-100)
+slp_regularity_7d,Wearable,7-day SD of sleep onset (sleep regularity)
+slp_slp_deep_delta,Wearable,Minutes of deep sleep - day-over-day change
+slp_slp_deep_roll3,Wearable,Minutes of deep sleep - 3-day moving average
+slp_slp_deep_roll7,Wearable,Minutes of deep sleep - 7-day moving average
+slp_slp_deep_z_own,Wearable,Minutes of deep sleep - within-participant expanding z-score
+slp_slp_score_delta,Wearable,Fitbit nightly sleep score (0-100) - day-over-day change
+slp_slp_score_roll3,Wearable,Fitbit nightly sleep score (0-100) - 3-day moving average
+slp_slp_score_roll7,Wearable,Fitbit nightly sleep score (0-100) - 7-day moving average
+slp_slp_score_z_own,Wearable,Fitbit nightly sleep score (0-100) - within-participant expanding z-score
+stp_active_minutes,Wearable,Minutes with any step activity
+stp_max,Wearable,Peak per-minute step count
+stp_mean,Wearable,Mean per-minute step count while worn
+stp_missing,Wearable,Binary indicator: sensor family absent that day
+stp_stp_total_delta,Wearable,Total daily step count - day-over-day change
+stp_stp_total_roll3,Wearable,Total daily step count - 3-day moving average
+stp_stp_total_roll7,Wearable,Total daily step count - 7-day moving average
+stp_stp_total_z_own,Wearable,Total daily step count - within-participant expanding z-score
+stp_total,Wearable,Total daily step count
+stp_variability_7d,Wearable,7-day SD of daily step total

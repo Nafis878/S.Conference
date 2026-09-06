@@ -1,0 +1,6 @@
+method,mae,accuracy,f1_weighted,mcc,kappa
+Persistence (phi=1),15.4359,0.6659,0.667,0.4137,0.4137
+"HARP-anchor, population phi",17.0862,0.5981,0.5704,0.3293,0.3038
+"HARP-anchor, personalised",15.1873,0.6322,0.6342,0.3795,0.3653
+HARP-full (self-report),14.4946,0.6498,0.6544,0.4001,0.3909
+HARP-full (multimodal),14.9137,0.6357,0.6404,0.3879,0.3735

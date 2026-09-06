@@ -1,0 +1,8 @@
+attempt,model,target,metric,score,baseline,beat_baseline,diagnosis
+1,"HARP (regression, anchor+residual)",level,MCC,0.4001,0.4137,False,Better MAE (14.49 vs 15.44) but worse MCC: binning a shrunken conditional mean is not argmax P(class); shrinkage erases the High class.
+2,"HARP-C (ordinal, cumulative logits)",level,MCC,0.3536,0.4137,False,"AUC 0.787 so ranking was fine; argmax under-predicts the minority class. Failure is in the decision rule, not the model."
+3,HARP-C + prior-matched decision,level,MCC,0.1581,0.4137,False,Forcing the predicted marginal to match the prior buys many low-confidence High calls. Argmax is accuracy-optimal; matching is far worse.
+4,HARP-S (censored geometry) [BUG],spike,AUC,0.7153,0.7772,False,"BUG: personal history estimated on the task subset (stress<67), censoring away the participant's own high days."
+5,HARP-S (full-series geometry) [BUG],spike,AUC,0.7639,0.7772,False,"BUG: personal_scale shifted across the concatenated frame, pairing each participant's first day with the previous participant's anchor."
+6,HARP-S geometry (0 fitted parameters),spike,AUC,0.7822,0.7772,False,"Matches a tuned 6-model sweep with no fitted parameters, but +0.005 is far inside noise (DeLong p=0.78)."
+7,HARP-S blend (geometry + GBM head),spike,AUC,0.7874,0.7772,False,"Best AUC of any model tried (+0.0102) but DeLong p=0.516, and it LOSES on average precision (0.258 vs 0.281) and top-decile recall (0.338 vs 0.375)."

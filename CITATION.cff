@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its findings, please cite it as below."
+title: "Persistence-anchored re-evaluation of wearable affect prediction"
+abstract: >-
+  Code and analysis for a two-cohort re-evaluation of next-day affect
+  forecasting from consumer wearables, including the persistence-anchored
+  reporting standard and the identity-leakage diagnostic.
+type: software
+license: MIT
+repository-code: "https://github.com/Nafis878/S.Conference"
+keywords:
+  - wearables
+  - affective computing
+  - data leakage
+  - cross-validation
+  - reproducibility
+references:
+  - type: data
+    title: "A Dataset of University Students' Stress and Anxiety Levels based on Questionnaires and Wearable Sensors"
+    doi: "10.5281/zenodo.18706837"
+  - type: data
+    title: "LifeSnaps: a 4-month multi-modal dataset"
+    doi: "10.5281/zenodo.7229547"

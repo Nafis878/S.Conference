@@ -1,0 +1,6 @@
+claim,ssaqs,lifesnaps,verdict
+C1a: persistence beats tuned models on MCC,HOLDS (0.414 vs 0.393),HOLDS (0.240 vs 0.224),REPLICATED
+C1b: persistence beats tuned models on ranking (AUC),n/a (persistence is a hard label; AUC undefined),does NOT hold (0.620 vs 0.700 for self-report LR),NOT replicated - models rank better even where MCC does not improve
+C1c: accuracy is uninformative on these tasks,majority baseline 0.579 vs best 0.666,majority baseline 0.781 vs best 0.792 (+1.1pp only),REINFORCED - accuracy is near-useless at a 21.9% base rate
+C2: wearable-only prediction is at or below chance,"AUC 0.555 (RF), MCC 0.080","AUC 0.487 (LR) and 0.440 (RF), MCC 0.014 and 0.000",REPLICATED - and worse than in SSAQS
+C2: adding wearables degrades AUC vs self-report alone,"HOLDS, all 7 thresholds (p<1e-5 at cut 67)","HOLDS in 2/2 learners; LR -0.027 (p=0.0011), RF -0.014 (p=0.161)","REPLICATED - significant in 1 of 2 learners, same direction in both"

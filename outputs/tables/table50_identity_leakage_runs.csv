@@ -1,0 +1,11 @@
+repeat,protocol,accuracy,mcc,auc
+0,Random 10-fold (field standard),0.8563,0.1241,0.7612
+0,LOSO (subject-wise),0.8529,-0.0158,0.5984
+1,Random 10-fold (field standard),0.8544,0.0945,0.7421
+1,LOSO (subject-wise),0.8548,0.0535,0.5549
+2,Random 10-fold (field standard),0.8548,0.0565,0.7079
+2,LOSO (subject-wise),0.8544,0.0,0.4887
+3,Random 10-fold (field standard),0.8539,0.0643,0.6787
+3,LOSO (subject-wise),0.8539,-0.0091,0.428
+4,Random 10-fold (field standard),0.8568,0.1189,0.7176
+4,LOSO (subject-wise),0.8544,0.0,0.5042

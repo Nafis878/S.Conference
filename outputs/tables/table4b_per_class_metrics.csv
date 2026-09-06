@@ -1,0 +1,10 @@
+experiment,model,stress_class,precision,recall,f1,support
+self_report,SVM-RBF,Low,0.77,0.7519,0.7609,1189
+self_report,SVM-RBF,Medium,0.4746,0.4796,0.4771,565
+self_report,SVM-RBF,High,0.5421,0.5819,0.5613,299
+wearable,RandomForest,Low,0.6223,0.7275,0.6708,1189
+wearable,RandomForest,Medium,0.3009,0.246,0.2707,565
+wearable,RandomForest,High,0.2139,0.1438,0.172,299
+multimodal,RandomForest,Low,0.7682,0.7889,0.7784,1189
+multimodal,RandomForest,Medium,0.4657,0.4442,0.4547,565
+multimodal,RandomForest,High,0.5427,0.5318,0.5372,299

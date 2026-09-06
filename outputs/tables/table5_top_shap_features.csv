@@ -1,0 +1,11 @@
+rank,feature,modality,mean_abs_shap,direction_high_class
+1,sr_stress_roll7_mean,Self-Report,0.03263,+ (higher -> High stress)
+2,sr_stress_roll3_mean,Self-Report,0.025,+ (higher -> High stress)
+3,sr_stress_anxiety_product,Self-Report,0.02465,+ (higher -> High stress)
+4,sr_stress,Self-Report,0.02272,+ (higher -> High stress)
+5,sr_anxiety,Self-Report,0.01684,+ (higher -> High stress)
+6,x_gap_roll7,Cross-Modal,0.01418,+ (higher -> High stress)
+7,x_sleep_x_stress,Cross-Modal,0.01261,+ (higher -> High stress)
+8,x_awareness_gap_signed,Cross-Modal,0.01238,+ (higher -> High stress)
+9,sr_anxiety_roll7_mean,Self-Report,0.01171,+ (higher -> High stress)
+10,sr_anxiety_roll3_mean,Self-Report,0.0107,+ (higher -> High stress)

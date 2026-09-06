@@ -1,0 +1,25 @@
+task,harp,baseline,auc_harp,auc_base,diff,delong_p,harp_better,significant
+spike,geometry only (self-report),baseline self-report,0.7822,0.7772,0.005,0.78382,True,False
+spike,learned head only (self-report),baseline self-report,0.7694,0.7772,-0.0077,0.63116,False,False
+spike,HARP-S blend (global rank) (self-report),baseline self-report,0.7874,0.7772,0.0102,0.51625,True,False
+spike,geometry only (multimodal),baseline self-report,0.7822,0.7772,0.005,0.78382,True,False
+spike,learned head only (multimodal),baseline self-report,0.7516,0.7772,-0.0256,0.13184,False,False
+spike,HARP-S blend (global rank) (multimodal),baseline self-report,0.781,0.7772,0.0038,0.81312,True,False
+spike,geometry only (self-report),baseline multimodal,0.7822,0.7679,0.0143,0.43987,True,False
+spike,learned head only (self-report),baseline multimodal,0.7694,0.7679,0.0015,0.91787,True,False
+spike,HARP-S blend (global rank) (self-report),baseline multimodal,0.7874,0.7679,0.0195,0.19603,True,False
+spike,geometry only (multimodal),baseline multimodal,0.7822,0.7679,0.0143,0.43987,True,False
+spike,learned head only (multimodal),baseline multimodal,0.7516,0.7679,-0.0164,0.27781,False,False
+spike,HARP-S blend (global rank) (multimodal),baseline multimodal,0.781,0.7679,0.0131,0.38893,True,False
+recovery,geometry only (self-report),baseline self-report,0.6632,0.7354,-0.0722,0.0237,False,True
+recovery,learned head only (self-report),baseline self-report,0.6963,0.7354,-0.0391,0.06335,False,False
+recovery,HARP-S blend (global rank) (self-report),baseline self-report,0.706,0.7354,-0.0294,0.18671,False,False
+recovery,geometry only (multimodal),baseline self-report,0.6632,0.7354,-0.0722,0.0237,False,True
+recovery,learned head only (multimodal),baseline self-report,0.7228,0.7354,-0.0126,0.62544,False,False
+recovery,HARP-S blend (global rank) (multimodal),baseline self-report,0.717,0.7354,-0.0184,0.46478,False,False
+recovery,geometry only (self-report),baseline multimodal,0.6632,0.7518,-0.0886,0.00412,False,True
+recovery,learned head only (self-report),baseline multimodal,0.6963,0.7518,-0.0555,0.00515,False,True
+recovery,HARP-S blend (global rank) (self-report),baseline multimodal,0.706,0.7518,-0.0458,0.02953,False,True
+recovery,geometry only (multimodal),baseline multimodal,0.6632,0.7518,-0.0886,0.00412,False,True
+recovery,learned head only (multimodal),baseline multimodal,0.7228,0.7518,-0.029,0.07484,False,False
+recovery,HARP-S blend (global rank) (multimodal),baseline multimodal,0.717,0.7518,-0.0348,0.0706,False,False

@@ -1,0 +1,7 @@
+claim,value,source
+Published pooled accuracy for student stress detection,0.856 (95% CI 0.698-0.934),Abd-Alrazaq 2024 meta-analysis (37 estimates)
+Studies in that review reporting ANY naive/chance baseline,0 of 19,Abd-Alrazaq 2024
+Studies using participant-mixing validation (k-fold or random split),17 of 19 (~90%),"Abd-Alrazaq 2024 (k-fold 11/19, train-test 6/19)"
+Persistence baseline on SSAQS next-day level task,"accuracy 0.666, MCC 0.414","this work, table9"
+"Best of 6 tuned models, honest LOSO, same data",accuracy 0.657-0.666,"this work, table3"
+IMPORTANT CAVEAT: task mismatch,"Most reviewed studies do same-moment stress DETECTION; this work does next-day FORECASTING, which is intrinsically harder. The 0.856 and 0.666 are therefore not directly comparable.",this work - stated explicitly to avoid overclaiming

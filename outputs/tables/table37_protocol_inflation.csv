@@ -1,0 +1,17 @@
+features,model,protocol,accuracy,loso_accuracy,inflation_pp,mcc,loso_mcc,mcc_inflation
+multimodal,LogisticRegression,Within-subject,0.6524,0.6264,2.6,0.3717,0.3078,0.0639
+multimodal,LogisticRegression,Random 10-fold,0.68,0.6264,5.36,0.4106,0.3078,0.1028
+multimodal,LogisticRegression,Random 5-fold,0.6751,0.6264,4.87,0.4013,0.3078,0.0935
+multimodal,LogisticRegression,Random 80/20 split,0.6521,0.6264,2.57,0.3676,0.3078,0.0598
+multimodal,RandomForest,Within-subject,0.7222,0.6668,5.54,0.4848,0.3689,0.1159
+multimodal,RandomForest,Random 10-fold,0.7043,0.6668,3.75,0.4541,0.3689,0.0852
+multimodal,RandomForest,Random 5-fold,0.699,0.6668,3.22,0.4436,0.3689,0.0747
+multimodal,RandomForest,Random 80/20 split,0.6934,0.6668,2.66,0.4326,0.3689,0.0637
+self_report,LogisticRegression,Within-subject,0.673,0.6678,0.52,0.4134,0.3817,0.0317
+self_report,LogisticRegression,Random 10-fold,0.6824,0.6678,1.46,0.4114,0.3817,0.0297
+self_report,LogisticRegression,Random 5-fold,0.6839,0.6678,1.61,0.4141,0.3817,0.0324
+self_report,LogisticRegression,Random 80/20 split,0.6618,0.6678,-0.6,0.3706,0.3817,-0.0111
+self_report,RandomForest,Within-subject,0.7143,0.6693,4.5,0.4746,0.3785,0.0961
+self_report,RandomForest,Random 10-fold,0.698,0.6693,2.87,0.4412,0.3785,0.0627
+self_report,RandomForest,Random 5-fold,0.698,0.6693,2.87,0.4403,0.3785,0.0618
+self_report,RandomForest,Random 80/20 split,0.6886,0.6693,1.93,0.4245,0.3785,0.046

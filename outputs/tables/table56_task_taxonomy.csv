@@ -1,0 +1,4 @@
+task,question,typical_protocol,true_effect_size,example_benchmark,protocol_inflation_risk,does_this_paper_speak_to_it
+A. Acute laboratory detection,"Is the participant stressed right now, under an induced stressor?","Lab session, TSST or similar","Large (induced, time-locked)",WESAD: ~93% under BOTH 10-fold and subject-wise,Low - the real effect dominates,NO
+B. Same-moment in-the-wild detection,Does concurrent physiology track concurrent self-report?,"Free-living, EMA at the moment of measurement","Small to moderate, confounded by context",Mixed results across the literature,Moderate,PARTIALLY
+C. Next-day in-the-wild forecasting,Do today's signals forecast tomorrow's self-reported affect?,"Free-living, daily self-report, next-day target",Near zero for wearable features (this work),"SSAQS + LifeSnaps, this work",SEVERE - leakage can exceed the true signal,YES - all claims are scoped here

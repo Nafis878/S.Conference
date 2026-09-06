@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Datasets are fetched, not vendored (see download_data.py / fetch_dataset.py)
+data/raw/
+data/processed/
+data/external/
+data/*.zip
+
+# Generated artifacts - reproducible by running the pipeline
+outputs/figures/
+outputs/models/
+outputs/logs/

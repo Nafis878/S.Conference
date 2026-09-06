@@ -1,0 +1,3 @@
+cohort,n_participants,n_pairs,device,target,target_base_rate,wearable_only_auc,self_report_auc,multimodal_auc,wearables_degrade
+SSAQS,31,2053,Fitbit Inspire 3,self-reported stress 0-100 (3-class),57.9% Low,0.555,0.787,0.793,True
+LifeSnaps,49,1992,Fitbit Sense,SEMA TENSE/ANXIOUS (binary),21.9% positive,0.487,0.7,0.673,True

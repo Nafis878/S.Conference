@@ -1,0 +1,5 @@
+model,useful_pt_low,useful_pt_high,max_net_benefit,nb_at_pt_0.10,nb_at_pt_0.20
+Self-report (LR),0.02,0.495,0.06759,0.02626,0.01139
+Multimodal (LR),0.04,0.195,0.06257,0.01614,-0.001
+Geometry (0 params),0.015,0.5,0.06739,0.01905,0.00584
+HARP-E,0.01,0.5,0.06822,0.02854,0.00968

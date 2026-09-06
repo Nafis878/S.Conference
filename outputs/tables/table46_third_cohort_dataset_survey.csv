@@ -1,0 +1,9 @@
+dataset,doi,device,EDA,design,participants,sessions_per_participant,verdict,blocker
+SSAQS,10.5281/zenodo.18706837,Fitbit Inspire 3,False,"in-the-wild, 1 semester",35.0,~100 days,USED - primary cohort,-
+LifeSnaps,10.5281/zenodo.7229547,Fitbit Sense,False,"in-the-wild, 4 months",71.0,~45 days w/ SEMA,USED - replication cohort,-
+CAN-STRESS,10.5281/zenodo.14842061,Empatica E4,True,in-the-wild sessions,83.0,1 (77 of 83),REJECTED after download + verification,"One E4 session per participant, so no next-day pairs exist. The A01xxxx archive prefixes are Empatica DEVICE serials shared across participants, not participant IDs."
+ADARP,10.5281/zenodo.6640290,Empatica E4,True,"in-the-wild, up to 14 days, EMA 4x/day",11.0,<=14 days,REJECTED,Only ~11 participants (too few for LOSO); EMA file is an unstructured codebook sheet rather than tabular data.
+K-EmoPhone,10.5281/zenodo.7606611,Microsoft Band 2,True,"in-the-wild, 7 days",77.0,7 days,UNAVAILABLE,Zenodo access_right = restricted; no files downloadable.
+ISPAAD,10.5281/zenodo.16842625,Empatica E4,True,laboratory stress/amusement protocol,,1 lab session,REJECTED,"Laboratory protocol, not longitudinal; no next-day structure."
+QoL_Stress,10.5281/zenodo.20757481,ECG + EDA,True,laboratory RELAX/STRESS phases,66.0,1,REJECTED,"Laboratory phases, not longitudinal."
+WESAD,(UCI / Schmidt et al.),Empatica E4 + RespiBAN,True,laboratory protocol,15.0,1,REJECTED,Single lab session; the canonical example of the gap below.

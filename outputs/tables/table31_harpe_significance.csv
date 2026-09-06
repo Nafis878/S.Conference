@@ -1,0 +1,5 @@
+model,auc,auc_diff,delong_p,ap_diff,ap_ci_low,ap_ci_high,ap_significant
+RF | self-report,0.7707,-0.0064,0.7115,-0.0186,-0.0625,0.0213,False
+Geometry (0 params),0.7822,0.005,0.7838,-0.0504,-0.1091,0.0019,False
+HARP-E (nested-CV alpha),0.8022,0.025,0.0096,0.0023,-0.0214,0.0273,False
+Equal-weight LR+geometry,0.8024,0.0252,0.0171,0.0167,-0.0103,0.044,False

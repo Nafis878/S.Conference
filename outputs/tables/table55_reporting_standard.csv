@@ -1,0 +1,7 @@
+item,why,this_study
+1. Report a persistence baseline,"Autocorrelated outcomes make echoing yesterday a strong predictor. Without it, an accuracy figure is uninterpretable.","persistence acc 0.666, MCC 0.408"
+2. Report a majority-class baseline,At skewed base rates accuracy is near-meaningless.,majority acc 0.577 (3-class); 0.855 (binary spike)
+3. Use subject-wise (LOSO/grouped) validation,"Participant-mixing lets person-specific features act as an identity lookup, inheriting the between-person variance share.",k-fold invents +0.21 to +0.27 AUC on zero-signal features
+4. Report the ICC of the outcome,Quantifies how much variance is fixed by identity and therefore how much a protocol error can manufacture.,ICC 0.319
+5. Report the minimum detectable effect,Small cohorts cannot resolve the small gains typically claimed.,MDD 0.02-0.03 AUC at n=136 events
+6. Prefer MCC / AUC / average precision over accuracy,Accuracy is dominated by the majority class.,binary task: accuracy 0.855 for a model with MCC 0.006

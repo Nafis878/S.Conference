@@ -1,0 +1,5 @@
+comparison,n,mean_a,mean_b,mean_diff,wilcoxon_p,ttest_p,cohens_d,significant
+"HARP-anchor, population phi vs persistence",31,0.6643,0.5872,-0.0771,0.0004,0.0058,-0.5339,True
+"HARP-anchor, personalised vs persistence",31,0.6643,0.633,-0.0313,0.1128,0.073,-0.3337,False
+HARP-full (self-report) vs persistence,31,0.6643,0.6501,-0.0142,0.3709,0.3021,-0.1886,False
+HARP-full (multimodal) vs persistence,31,0.6643,0.638,-0.0263,0.0938,0.0883,-0.3164,False

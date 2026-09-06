@@ -1,0 +1,6 @@
+true_auc_difference,power_pct,detectable_at_80pct,n_positive,n_negative,alpha,observed_harps_advantage
+0.01,13.5,no,136,1620,0.05,0.0102
+0.02,55.8,no,136,1620,0.05,0.0102
+0.03,86.5,yes,136,1620,0.05,0.0102
+0.05,100.0,yes,136,1620,0.05,0.0102
+0.08,100.0,yes,136,1620,0.05,0.0102

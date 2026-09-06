@@ -1,0 +1,24 @@
+model,auc,avg_precision,top10_recall,top10_lift,brier
+Stacked + geometry,0.7949,0.2681,0.3456,3.448,0.0641
+Simple average (4 models),0.7876,0.2772,0.3676,3.6681,0.0643
+Geometry (0 params),0.7822,0.2292,0.3015,3.0079,0.0665
+LogisticRegression | self_report,0.7772,0.281,0.375,3.7415,0.0647
+Stacked LR meta-learner,0.777,0.2666,0.375,3.7415,0.0642
+XGBoost | self_report,0.771,0.2508,0.3529,3.5214,0.0663
+RandomForest | self_report,0.7707,0.262,0.3529,3.5214,0.0652
+LightGBM | self_report,0.7669,0.2408,0.3382,3.3747,0.067
+RandomForest | multimodal,0.7633,0.2319,0.3235,3.2279,0.0663
+LightGBM | multimodal+geometry,0.744,0.1762,0.2353,2.3476,0.0708
+LightGBM | multimodal,0.735,0.1748,0.2721,2.7144,0.071
+XGBoost | multimodal,0.7298,0.1844,0.2794,2.7878,0.0691
+LogisticRegression | multimodal,0.7067,0.182,0.2794,2.7878,0.0768
+SVM-RBF | self_report,0.6605,0.2295,0.3824,3.8148,0.0674
+MLP | self_report,0.6417,0.1432,0.1838,1.8341,0.0852
+SVM-RBF | multimodal,0.6206,0.1409,0.2059,2.0541,0.0704
+MLP | multimodal,0.5973,0.1245,0.1985,1.9808,0.0752
+RandomForest | wearable,0.5936,0.0962,0.0956,0.9537,0.0739
+XGBoost | wearable,0.5801,0.1137,0.1838,1.8341,0.0743
+LightGBM | wearable,0.559,0.1002,0.1618,1.614,0.0743
+MLP | wearable,0.5386,0.1064,0.1691,1.6873,0.0736
+LogisticRegression | wearable,0.4848,0.0817,0.1029,1.0271,0.0807
+SVM-RBF | wearable,0.4278,0.0629,0.0441,0.4402,0.073

@@ -1,0 +1,4 @@
+feature_set,auc_kfold,auc_loso,leakage,interpretation
+Real wearable features (unmodified),0.8235,0.5679,0.2556,The SAME features give 0.824 under the field's protocol and 0.568 under honest evaluation. 0.824 sits inside the published range; 0.568 is near chance.
+"Real wearable features, days shuffled within participant",0.7723,0.5948,0.1775,All genuine day-level information destroyed; k-fold still reports 0.772.
+"Synthetic features, participant identity only",0.7215,0.5148,0.2067,True AUC is 0.500 by construction. Entire k-fold excess is identity.

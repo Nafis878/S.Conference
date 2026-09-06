@@ -1,0 +1,13 @@
+r2,mae,rmse,pearson_r,model,experiment,smote,evaluation,n_features,target_scheme,loso_fold_mean,loso_fold_std
+0.445,14.1794,19.0774,0.6671,Ridge,self_report,False,LOSO,30,target,0.0983,0.2079
+0.3729,14.8751,19.6859,0.6214,Ridge,self_report,False,holdout_80_20,30,target,,
+0.4207,14.5656,19.4908,0.6489,RandomForest,self_report,False,LOSO,30,target,0.0155,0.3073
+0.3554,14.8241,19.9581,0.6088,RandomForest,self_report,False,holdout_80_20,30,target,,
+0.3928,14.9122,19.954,0.6273,XGBoost,self_report,False,LOSO,30,target,-0.0285,0.3399
+0.314,15.1323,20.5887,0.5871,XGBoost,self_report,False,holdout_80_20,30,target,,
+0.3659,15.0678,20.391,0.6308,SVR-RBF,self_report,False,LOSO,30,target,-0.1069,0.7182
+0.3612,14.9839,19.8675,0.6111,SVR-RBF,self_report,False,holdout_80_20,30,target,,
+0.3714,15.2037,20.3029,0.6133,LightGBM,self_report,False,LOSO,30,target,-0.0927,0.3334
+0.3066,15.1031,20.6995,0.5848,LightGBM,self_report,False,holdout_80_20,30,target,,
+0.4244,14.5028,19.4288,0.6539,MLP,self_report,False,LOSO,30,target,-0.0082,0.3369
+0.3348,15.2789,20.275,0.5945,MLP,self_report,False,holdout_80_20,30,target,,

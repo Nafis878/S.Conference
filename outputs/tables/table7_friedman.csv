@@ -1,0 +1,2 @@
+test,statistic,p_value,significant,n_folds
+"Friedman (models, multimodal)",32.927663734115406,3.889968961922626e-06,True,31
