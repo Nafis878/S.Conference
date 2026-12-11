@@ -1,0 +1,121 @@
+{
+  "abdalrazaq2024wearable": {
+    "title": "The Performance of Wearable AI in Detecting Stress Among Students: Systematic Review and Meta-Analysis",
+    "authors": "Abd-alrazaq, Alaa and Alajlani, Mohannad and Ahmad, Reham and others",
+    "year": "2024",
+    "doi": "10.2196/52622",
+    "verified_crossref": "2026-12-11"
+  },
+  "saeb2017need": {
+    "title": "The need to approximate the use-case in clinical machine learning",
+    "authors": "Saeb, Sohrab and Lonini, Luca and Jayaraman, Arun and Mohr, David C. and Kording, Konrad P.",
+    "year": "2017",
+    "doi": "10.1093/gigascience/gix019",
+    "verified_crossref": "2026-12-11"
+  },
+  "little2017using": {
+    "title": "Using and understanding cross-validation strategies. Perspectives on Saeb et al.",
+    "authors": "Little, Max A. and Varoquaux, Ga{\\\"e}l and Saeb, Sohrab and others",
+    "year": "2017",
+    "doi": "10.1093/gigascience/gix020",
+    "verified_crossref": "2026-12-11"
+  },
+  "kapoor2023leakage": {
+    "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+    "authors": "Kapoor, Sayash and Narayanan, Arvind",
+    "year": "2023",
+    "doi": "10.1016/j.patter.2023.100804",
+    "verified_crossref": "2026-12-11"
+  },
+  "kaufman2012leakage": {
+    "title": "Leakage in data mining: Formulation, detection, and avoidance",
+    "authors": "Kaufman, Shachar and Rosset, Saharon and Perlich, Claudia and Stitelman, Ori",
+    "year": "2012",
+    "doi": "10.1145/2382577.2382579",
+    "verified_crossref": "2026-12-11"
+  },
+  "varoquaux2018cross": {
+    "title": "Cross-validation failure: Small sample sizes lead to large error bars",
+    "authors": "Varoquaux, Ga{\\\"e}l",
+    "year": "2018",
+    "doi": "10.1016/j.neuroimage.2017.06.061",
+    "verified_crossref": "2026-12-11"
+  },
+  "schmidt2018wesad": {
+    "title": "Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection",
+    "authors": "Schmidt, Philip and Reiss, Attila and Duerichen, Robert and Marberger, Claus and Van Laerhoven, Kristof",
+    "year": "2018",
+    "doi": "10.1145/3242969.3242985",
+    "verified_crossref": "2026-12-11"
+  },
+  "wang2014studentlife": {
+    "title": "StudentLife: Assessing mental health, academic performance and behavioral trends of college students using smartphones",
+    "authors": "Wang, Rui and Chen, Fanglin and Chen, Zhenyu and others",
+    "year": "2014",
+    "doi": "10.1145/2632048.2632054",
+    "verified_crossref": "2026-12-11"
+  },
+  "taylor2020personalized": {
+    "title": "Personalized Multitask Learning for Predicting Tomorrow's Mood, Stress, and Health",
+    "authors": "Taylor, Sara and Jaques, Natasha and Nosakhare, Ehimwenma and Sano, Akane and Picard, Rosalind",
+    "year": "2020",
+    "doi": "10.1109/TAFFC.2017.2784832",
+    "verified_crossref": "2026-12-11"
+  },
+  "can2019stress": {
+    "title": "Stress detection in daily life scenarios using smart phones and wearable sensors: A survey",
+    "authors": "Can, Yekta Said and Arnrich, Bert and Ersoy, Cem",
+    "year": "2019",
+    "doi": "10.1016/j.jbi.2019.103139",
+    "verified_crossref": "2026-12-11"
+  },
+  "garciaceja2026ssaqs": {
+    "title": "A Dataset of University Students' Stress and Anxiety Levels based on Questionnaires and Wearable Sensors",
+    "authors": "Garcia-Ceja, Enrique and Alvarado-Uribe, Joanna and Escamilla-Ambrosio, Ponciano Jorge and others",
+    "year": "2026",
+    "doi": "10.1038/s41597-026-07085-7",
+    "verified_crossref": "2026-12-11"
+  },
+  "yfantidou2022lifesnaps": {
+    "title": "LifeSnaps, a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild",
+    "authors": "Yfantidou, Sofia and Karagianni, Christina and Efstathiou, Stefanos and others",
+    "year": "2022",
+    "doi": "10.1038/s41597-022-01764-x",
+    "verified_crossref": "2026-12-11"
+  },
+  "delong1988comparing": {
+    "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
+    "authors": "DeLong, Elizabeth R. and DeLong, David M. and Clarke-Pearson, Daniel L.",
+    "year": "1988",
+    "doi": "10.2307/2531595",
+    "verified_crossref": "2026-12-11"
+  },
+  "vickers2006decision": {
+    "title": "Decision Curve Analysis: A Novel Method for Evaluating Prediction Models",
+    "authors": "Vickers, Andrew J. and Elkin, Elena B.",
+    "year": "2006",
+    "doi": "10.1177/0272989X06295361",
+    "verified_crossref": "2026-12-11"
+  },
+  "chawla2002smote": {
+    "title": "SMOTE: Synthetic Minority Over-sampling Technique",
+    "authors": "Chawla, Nitesh V. and Bowyer, Kevin W. and Hall, Lawrence O. and Kegelmeyer, W. Philip",
+    "year": "2002",
+    "doi": "10.1613/jair.953",
+    "verified_crossref": "2026-12-11"
+  },
+  "chicco2020mcc": {
+    "title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation",
+    "authors": "Chicco, Davide and Jurman, Giuseppe",
+    "year": "2020",
+    "doi": "10.1186/s12864-019-6413-7",
+    "verified_crossref": "2026-12-11"
+  },
+  "shrout1979icc": {
+    "title": "Intraclass correlations: Uses in assessing rater reliability",
+    "authors": "Shrout, Patrick E. and Fleiss, Joseph L.",
+    "year": "1979",
+    "doi": "10.1037/0033-2909.86.2.420",
+    "verified_crossref": "2026-12-11"
+  }
+}

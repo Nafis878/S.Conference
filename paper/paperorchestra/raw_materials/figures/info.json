@@ -1,0 +1,4 @@
+{
+  "fig_mechanism.pdf": "Three-panel schematic of the identity-leakage mechanism and predictability budget (TikZ source: latex/figures/fig_mechanism.tex).",
+  "fig_evidence.pdf": "(a) 10-fold vs LOSO AUC vs true effect size (table58); (b) LOSO AUC by spike threshold for self-report, multimodal, wearable-only (table33). Script: scripts/make_fig_evidence.py"
+}

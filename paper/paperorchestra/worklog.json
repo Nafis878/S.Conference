@@ -1,0 +1,23 @@
+{
+  "stage": "content_refinement",
+  "rounds": [
+    {
+      "round": 1,
+      "addressed_weaknesses": [
+        "Mechanism stated only in prose -> formalised as Proposition 1 with proof sketch (Sec. III-B)",
+        "Transition-task evidence only in text -> Table II with persistence column",
+        "Simulation ICC 0.319 vs measured 0.333 unexplained -> stated explicitly",
+        "Table III overflowed column -> shortened target labels"
+      ],
+      "integrated_answers": [
+        "Contribution box C1-C4 with cross-references to each supporting section",
+        "Coloured, clickable citations, cross-references and DOI links in every reference"
+      ],
+      "actions_taken": [
+        "All numbers re-checked against outputs/tables/*.csv",
+        "All 17 DOIs verified at Crossref (none retracted)",
+        "Anonymity check: no names, affiliations or repository URLs in the PDF"
+      ]
+    }
+  ]
+}

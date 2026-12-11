@@ -1,0 +1,54 @@
+{
+  "plotting_plan": [
+    {
+      "figure_id": "fig_mechanism_identity_leakage",
+      "title": "Identity-leakage mechanism and predictability budget",
+      "plot_type": "diagram",
+      "data_source": "both",
+      "objective": "Three-panel schematic: (a) participant-days carry a person fingerprint; wearable features -> identity -> typical stress level; variance budget 33.3/10.4/56.3; (b) random k-fold puts the same people in train and test so the identity route is open (AUC 0.824 real, 0.722 identity-only); (c) LOSO breaks the route (AUC 0.568, 0.515; persistence MCC 0.414).",
+      "aspect_ratio": "21:9"
+    },
+    {
+      "figure_id": "fig_evidence_inflation_threshold",
+      "title": "Inflation vs true effect; wearables degrade at every threshold",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "objective": "(a) Line chart: 10-fold vs LOSO AUC against true effect size, shaded gap = inflation (table58). (b) Line chart: LOSO AUC of self-report, multimodal, wearable-only across seven spike thresholds (table33).",
+      "aspect_ratio": "4:5"
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Consumer wearables are proposed for continuous mental-health monitoring, supported by a meta-analysis pooling 0.856 accuracy.",
+      "problem_gap_hypothesis": "No reviewed study reports a naive baseline and ~90% use participant-mixing validation; for next-day forecasting this may manufacture the reported signal.",
+      "search_directions": [
+        "Abd-Alrazaq et al. (The Performance of Wearable AI in Detecting Stress Among Students)",
+        "Saeb et al. (The need to approximate the use-case in clinical machine learning)",
+        "Kapoor and Narayanan (Leakage and the reproducibility crisis in machine-learning-based science)"
+      ]
+    },
+    "related_work_strategy": {
+      "overview": "Three clusters: wearable stress/affect prediction; leakage and validation protocols; personalised next-day mood forecasting.",
+      "subsections": [
+        {"subsection_title": "Wearable stress and affect detection", "methodology_cluster": "Lab and in-the-wild datasets", "sota_investigation_mission": "WESAD, StudentLife, LifeSnaps, SSAQS, surveys", "limitation_hypothesis": "Task A (lab) and task C (next-day, in the wild) are pooled", "bridge_to_our_method": "Task taxonomy; scope all claims to task C"},
+        {"subsection_title": "Leakage and validation", "methodology_cluster": "Record-wise vs subject-wise CV", "sota_investigation_mission": "Saeb 2017, Little 2017, Kaufman 2012, Kapoor 2023, Varoquaux 2018", "limitation_hypothesis": "Leakage is shown to inflate, but not quantified as a function of ICC and true effect", "bridge_to_our_method": "Predictability budget + identity-only features + effect-size sweep"},
+        {"subsection_title": "Personalised mood forecasting", "methodology_cluster": "Multitask / personalised models", "sota_investigation_mission": "Taylor et al. 2020", "limitation_hypothesis": "Rarely compared to persistence", "bridge_to_our_method": "Persistence as mandatory reference"}
+      ]
+    }
+  },
+  "section_plan": [
+    {"section_title": "Abstract", "subsections": [{"subsection_title": "Abstract", "content_bullets": ["gap: no baselines, participant-mixing", "two cohorts, LOSO, persistence", "persistence matches models; wearables degrade", "identity leakage: 0.824 vs 0.568; 0.722 from identity-only", "reporting standard"], "citation_hints": []}]},
+    {"section_title": "I. Introduction", "subsections": [{"subsection_title": "Motivation and contributions", "content_bullets": ["meta-analysis numbers", "two omissions", "task C scope", "highlighted contribution box C1-C4"], "citation_hints": ["abdalrazaq2024wearable", "saeb2017need", "kapoor2023leakage"]}]},
+    {"section_title": "II. Related Work", "subsections": [{"subsection_title": "three clusters", "content_bullets": ["datasets/surveys", "leakage literature", "personalised forecasting"], "citation_hints": ["schmidt2018wesad", "wang2014studentlife", "can2019stress", "little2017using", "kaufman2012leakage", "varoquaux2018cross", "taylor2020personalized"]}]},
+    {"section_title": "III. Problem Setup and Method", "subsections": [
+      {"subsection_title": "Task taxonomy and next-day target", "content_bullets": ["tasks A/B/C", "pairs, leakage guard"], "citation_hints": []},
+      {"subsection_title": "Predictability budget", "content_bullets": ["random-intercept decomposition, ICC, AR(1)"], "citation_hints": ["shrout1979icc"]},
+      {"subsection_title": "Identity-leakage analysis", "content_bullets": ["formal argument", "three feature sets", "simulation"], "citation_hints": []},
+      {"subsection_title": "Protocol", "content_bullets": ["learners, SMOTE inside fold, metrics, DeLong, DCA"], "citation_hints": ["chawla2002smote", "delong1988comparing", "vickers2006decision", "chicco2020mcc"]}]},
+    {"section_title": "IV. Experiments", "subsections": [
+      {"subsection_title": "Data", "content_bullets": ["SSAQS, LifeSnaps"], "citation_hints": ["garciaceja2026ssaqs", "yfantidou2022lifesnaps"]},
+      {"subsection_title": "Results", "content_bullets": ["Table I persistence", "Table II degradation + Fig 2b", "Table III leakage + Fig 2a", "Table IV replication"], "citation_hints": []}]},
+    {"section_title": "V. Discussion, Reporting Standard, Limitations", "subsections": [{"subsection_title": "", "content_bullets": ["six checks", "limitations"], "citation_hints": []}]},
+    {"section_title": "VI. Conclusion", "subsections": [{"subsection_title": "", "content_bullets": ["summary"], "citation_hints": []}]}
+  ]
+}
