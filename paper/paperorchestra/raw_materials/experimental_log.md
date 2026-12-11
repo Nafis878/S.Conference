@@ -59,3 +59,10 @@ Power (table23; 136 events): +0.01 AUC 13.5%, +0.02 55.8%, +0.03 86.5% => MDE ~0
 
 ## Literature audit (table39)
 Abd-Alrazaq et al. 2024: 19 studies, 37 estimates, pooled 0.856 (95% CI 0.698-0.934); naive baseline reported in 0/19; k-fold 11/19, split 6/19.
+
+## Leakage scaling (table60/61; run_leakage_scaling.py) — features with NO outcome signal, true AUC 0.500
+RF (100 trees), random stratified 10-fold vs subject-disjoint GroupKFold(10); 70 days/participant; 4 seeds.
+Reference (30 participants, latent ICC 0.319 -> realised outcome ICC 0.254, fingerprint SD 0.684): k-fold 0.595, subject 0.481, gap 0.114 (optimism 0.095, pessimism 0.019).
+Cohort size 15/30/60/120/240: k-fold optimism 0.128/0.095/0.069/0.052/0.031; gap 0.160/0.114/0.083/0.055/0.038.
+Fingerprint SD 0/0.25/0.5/0.68/1.0/1.5/2.0: gap 0.029/0.044/0.072/0.114/0.169/0.226/0.252.
+Realised outcome ICC 0/0.08/0.17/0.25/0.39/0.52: gap -0.006/0.044/0.081/0.114/0.157/0.185.

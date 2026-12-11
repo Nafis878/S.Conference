@@ -18,6 +18,22 @@
         "All 17 DOIs verified at Crossref (none retracted)",
         "Anonymity check: no names, affiliations or repository URLs in the PDF"
       ]
+    },
+    {
+      "round": 2,
+      "addressed_weaknesses": [
+        "Novelty vs Saeb et al. 2017: Introduction states what prior work left open; Related Work lists four concrete differences",
+        "No technical contribution: Algorithm 1, a leakage audit for grouped data, matching the persistence_check package",
+        "Venue fit: retitled for grouped data in general; 'Beyond wearables' paragraph (federated clients, device/network telemetry), labelled as a prediction",
+        "Small cohorts: new experiment (Sec. IV-D, Fig. 3) shows leakage is largest in small cohorts and persists at 240 participants; cohort-size paragraph in Discussion"
+      ],
+      "integrated_answers": [
+        "Gap split into k-fold optimism vs subject-wise pessimism against known truth"
+      ],
+      "actions_taken": [
+        "Ran run_leakage_scaling.py (72 simulated cohorts); added tables 60-61 and Fig. 3",
+        "Rewrote abstract and contributions; 6 pages"
+      ]
     }
   ]
 }

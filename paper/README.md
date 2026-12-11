@@ -5,10 +5,11 @@ Deadline **20 Dec 2026** via PROCONF. IEEE conference format, 4–6 pages, doubl
 
 | File | What it is |
 |---|---|
-| `QPAIN2027_submission.pdf` | The anonymised 5-page submission PDF (all fonts embedded) |
+| `QPAIN2027_submission.pdf` | The anonymised 6-page submission PDF (all fonts embedded) |
 | `latex/main.tex`, `latex/references.bib` | LaTeX source (IEEEtran, `hyperref` colour links, DOI-linked references) |
 | `latex/figures/fig_mechanism.{tex,pdf}` | Fig. 1, the identity-leakage schematic (TikZ, vector) |
 | `latex/figures/fig_evidence.pdf` | Fig. 2, rebuilt by `scripts/make_fig_evidence.py` from `outputs/tables/` |
+| `latex/figures/fig_scaling.pdf` | Fig. 3, rebuilt by `scripts/make_fig_scaling.py` from `run_leakage_scaling.py`'s tables 60-61 |
 | `paperorchestra/` | PaperOrchestra pipeline artefacts: `raw_materials/` (idea, experimental log, figures), `templates/ieee_qpain2027/` (template + guidelines), `outline.json`, `citation_map.json`, `worklog.json` |
 
 ## Build
@@ -16,6 +17,8 @@ Deadline **20 Dec 2026** via PROCONF. IEEE conference format, 4–6 pages, doubl
 ```bash
 cd paper/latex/figures && pdflatex fig_mechanism.tex      # Fig. 1
 python paper/scripts/make_fig_evidence.py                 # Fig. 2
+python run_leakage_scaling.py                             # tables 60-61 (~15 min)
+python paper/scripts/make_fig_scaling.py                  # Fig. 3
 cd paper/latex && latexmk -pdf main.tex                   # paper
 ```
 
