@@ -7,7 +7,6 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage[table]{xcolor}
-\usepackage[most]{tcolorbox}
 \usepackage{url}
 \definecolor{citeblue}{HTML}{1F5FA8}
 \definecolor{linkred}{HTML}{A8322D}
@@ -32,7 +31,7 @@
 \maketitle
 
 \begin{abstract}
-A recent meta-analysis of wearable AI for student stress detection pools an accuracy of 0.856, yet none of its 19 studies reports a naive baseline and about 90\% validate with protocols that place the same participant in training and test data. We re-evaluate next-day affect forecasting on two independent consumer-wearable cohorts (SSAQS, 31 participants, 2{,}053 participant-days; LifeSnaps, 49 participants, 1{,}992 participant-days) under leave-one-subject-out (LOSO) validation, with a parameter-free persistence rule (``tomorrow $=$ today'') reported throughout. Persistence (MCC 0.414) matches or beats six tuned classifiers (best 0.393). Adding wearable features to self-report \emph{lowers} AUC in every learner (0.777$\rightarrow$0.707, DeLong $p<10^{-5}$), at all seven decision thresholds and in both cohorts; wearable-only AUC is 0.555 and 0.487. We then explain where published accuracy comes from. A variance decomposition attributes 33.3\% of daily stress variance to between-person differences, and because wearable features are person-specific they act as an identity fingerprint under participant-mixing validation: identical real features score AUC 0.824 under random 10-fold and 0.568 under LOSO, and features generated from participant identity alone (true AUC 0.500) score 0.722. A simulation shows that this inflation shrinks monotonically as the true effect grows, which reconciles our findings with laboratory benchmarks. We close with a six-item reporting standard and an open diagnostic package.
+A recent meta-analysis of wearable AI for student stress detection pools an accuracy of 0.856, yet none of its 19 studies reports a naive baseline and about 90\% validate with protocols that place the same participant in training and test data. We re-evaluate next-day affect forecasting on two independent consumer-wearable cohorts (SSAQS, 31 participants, 2{,}053 participant-days; LifeSnaps, 49 participants, 1{,}992 participant-days) under leave-one-subject-out (LOSO) validation, with a parameter-free persistence rule (``tomorrow $=$ today'') reported throughout. Persistence (MCC 0.414) matches or beats six tuned classifiers (best 0.393). Adding wearable features to self-report lowers AUC in every learner (0.777$\rightarrow$0.707, DeLong $p<10^{-5}$), at all seven decision thresholds and in both cohorts; wearable-only AUC is 0.555 and 0.487. We then explain where published accuracy comes from. A variance decomposition attributes 33.3\% of daily stress variance to between-person differences, and because wearable features are person-specific they act as an identity fingerprint under participant-mixing validation: identical real features score AUC 0.824 under random 10-fold and 0.568 under LOSO, and features generated from participant identity alone (true AUC 0.500) score 0.722. A simulation shows that this inflation shrinks monotonically as the true effect grows, which reconciles our findings with laboratory benchmarks. We close with a six-item reporting standard and an open diagnostic package.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -43,42 +42,38 @@ data leakage, cross-validation, wearable sensing, affective computing, reproduci
 \section{Introduction}\label{sec:intro}
 Consumer wearables are widely proposed as instruments for continuous mental-health monitoring, and the supporting evidence looks strong: a 2024 systematic review and meta-analysis of wearable AI for stress detection among students pools an accuracy of 0.856 (95\% CI 0.698--0.934) across 37 estimates from 19 studies~\cite{abdalrazaq2024wearable}. Two properties of that literature deserve scrutiny before the number is taken at face value.
 
-First, \emph{no baseline is reported}: none of the 19 studies includes a majority-class, naive, persistence or chance-level comparison~\cite{abdalrazaq2024wearable}. For affect this omission is acute, because daily affect is autocorrelated (lag-1 $\rho=0.598$ in our data), so a rule that repeats yesterday's value is a strong predictor that needs no sensor and no parameters. Second, \emph{validation is predominantly participant-mixing}: 11 of the 19 studies use $k$-fold cross-validation and 6 a random train/test split, so the same person can appear on both sides of the split. Record-wise validation is known to overestimate clinical prediction accuracy substantially~\cite{saeb2017need,little2017using}, and leakage of this kind is a recurring source of irreproducible ML-based science~\cite{kapoor2023leakage,kaufman2012leakage}. What has been missing is a quantitative account of \emph{how much} signal participant-mixing can manufacture for a given outcome, and when it matters.
+First, no baseline is reported: none of the 19 studies includes a majority-class, naive, persistence or chance-level comparison~\cite{abdalrazaq2024wearable}. For affect this omission is acute, because daily affect is autocorrelated (lag-1 $\rho=0.598$ in our data), so a rule that repeats yesterday's value is a strong predictor that needs no sensor and no parameters. Second, validation is predominantly participant-mixing: 11 of the 19 studies use $k$-fold cross-validation and 6 a random train/test split, so the same person can appear on both sides of the split. Record-wise validation is known to overestimate clinical prediction accuracy substantially~\cite{saeb2017need,little2017using}, and leakage of this kind is a recurring source of irreproducible ML-based science~\cite{kapoor2023leakage,kaufman2012leakage}. What has been missing is a quantitative account of how much signal participant-mixing can manufacture for a given outcome, and when it matters.
 
 We ask what survives when both omissions are corrected, and why the standard protocol yields the numbers it does. All claims are scoped to next-day, in-the-wild forecasting from consumer devices (\cref{sec:setup}).
 
-\begin{tcolorbox}[enhanced, colback=contribbg, colframe=contribframe, boxrule=0.6pt, arc=2pt,
-  left=3pt, right=3pt, top=2pt, bottom=2pt, fonttitle=\bfseries\small,
-  title={Contributions}, coltitle=white, colbacktitle=contribframe]
-\small
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\leftmargin}{0pt}
-\item[\textbf{C1}] \textbf{A two-cohort negative result.} Under LOSO, a parameter-free persistence rule matches or beats six tuned classifiers, and wearable features significantly \emph{degrade} prediction, robustly across thresholds, sensor coverage, participants and a second cohort with a different device and instrument (\cref{sec:res-baseline,sec:res-degrade,sec:res-replication}).
-\item[\textbf{C2}] \textbf{A predictability budget.} A variance decomposition that bounds what any sensor can contribute: 33.3\% between-person, 10.4\% autocorrelation, 56.3\% unexplained (\cref{sec:budget}).
-\item[\textbf{C3}] \textbf{The identity-leakage mechanism.} A formal argument and a controlled experiment showing that participant-mixing validation turns person-specific features into an identity lookup worth up to $+0.256$ AUC, and $+0.207$ AUC from features with no outcome information (\cref{sec:leak,sec:res-leak}).
-\item[\textbf{C4}] \textbf{When leakage matters.} A simulation showing inflation falls monotonically from $+0.108$ to $\approx 0$ AUC as the true effect grows, reconciling the argument with laboratory benchmarks, plus a six-item reporting standard released as an open diagnostic package (\cref{sec:res-leak,sec:discussion}).
-\end{itemize}
-\end{tcolorbox}
+Our contributions are as follows.
+\begin{enumerate}
+\item A two-cohort negative result. Under LOSO, a parameter-free persistence rule matches or beats six tuned classifiers, and wearable features significantly degrade prediction, robustly across thresholds, sensor coverage, participants and a second cohort with a different device and instrument (\cref{sec:res-baseline,sec:res-degrade,sec:res-replication}).
+\item A predictability budget. A variance decomposition that bounds what any sensor can contribute: 33.3\% between-person, 10.4\% autocorrelation, 56.3\% unexplained (\cref{sec:budget}).
+\item The identity-leakage mechanism. A formal argument and a controlled experiment showing that participant-mixing validation turns person-specific features into an identity lookup worth up to $+0.256$ AUC, and $+0.207$ AUC from features with no outcome information (\cref{sec:leak,sec:res-leak}).
+\item When leakage matters. A simulation showing inflation falls monotonically from $+0.108$ to $\approx 0$ AUC as the true effect grows, reconciling the argument with laboratory benchmarks, plus a six-item reporting standard released as an open diagnostic package (\cref{sec:res-leak,sec:discussion}).
+\end{enumerate}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_mechanism.pdf}
-\caption{\textbf{How participant-mixing validation manufactures signal.} (a)~Each participant-day carries features that identify the person (resting heart rate, habitual steps, sleep), and the person determines their typical stress level, which holds the between-person share (33.3\%) of daily stress variance in SSAQS. (b)~Under random $k$-fold, every test person also appears in training, so a model can recognise identity and recall the person's typical level: real wearable features reach AUC 0.824, and features carrying identity alone (true AUC 0.500 by construction) reach 0.722. (c)~Under leave-one-subject-out the test person is unseen, the identity route is closed, and the same features fall to 0.568 and 0.515, while a parameter-free persistence rule attains the best MCC (0.414). Colours for the two protocols match \cref{fig:evidence}.}
+\caption{How participant-mixing validation manufactures signal. (a)~Each participant-day carries features that identify the person (resting heart rate, habitual steps, sleep), and the person determines their typical stress level, which holds the between-person share (33.3\%) of daily stress variance in SSAQS. (b)~Under random $k$-fold, every test person also appears in training, so a model can recognise identity and recall the person's typical level: real wearable features reach AUC 0.824, and features carrying identity alone (true AUC 0.500 by construction) reach 0.722. (c)~Under leave-one-subject-out the test person is unseen, the identity route is closed, and the same features fall to 0.568 and 0.515, while a parameter-free persistence rule attains the best MCC (0.414). Colours for the two protocols match \cref{fig:evidence}.}
 \label{fig:mechanism}
 \end{figure*}
 
 %=====================================================================
 \section{Related Work}\label{sec:related}
-\textbf{Wearable stress and affect prediction.} Laboratory benchmarks such as WESAD~\cite{schmidt2018wesad} time-lock physiology to an induced stressor and report high accuracy; in-the-wild studies such as StudentLife~\cite{wang2014studentlife} and LifeSnaps~\cite{yfantidou2022lifesnaps} sample daily life with smartphones and consumer devices, where effects are smaller and confounded~\cite{can2019stress}. Meta-analytic summaries pool both regimes~\cite{abdalrazaq2024wearable}. We separate them and restrict all claims to next-day forecasting.
+\textit{Wearable stress and affect prediction.} Laboratory benchmarks such as WESAD~\cite{schmidt2018wesad} time-lock physiology to an induced stressor and report high accuracy; in-the-wild studies such as StudentLife~\cite{wang2014studentlife} and LifeSnaps~\cite{yfantidou2022lifesnaps} sample daily life with smartphones and consumer devices, where effects are smaller and confounded~\cite{can2019stress}. Meta-analytic summaries pool both regimes~\cite{abdalrazaq2024wearable}. We separate them and restrict all claims to next-day forecasting.
 
-\textbf{Leakage and validation.} Saeb et al.\ showed that record-wise cross-validation lets models learn participant identity and that about half of wearable clinical studies use it~\cite{saeb2017need}; the ensuing debate clarified when each scheme answers which question~\cite{little2017using}. Leakage taxonomies~\cite{kaufman2012leakage,kapoor2023leakage} and analyses of cross-validation error at small $n$~\cite{varoquaux2018cross} explain why such errors persist. We add a quantitative link between the outcome's intraclass correlation, the person-specificity of features, the true effect size, and the resulting inflation.
+\textit{Leakage and validation.} Saeb et al.\ showed that record-wise cross-validation lets models learn participant identity and that about half of wearable clinical studies use it~\cite{saeb2017need}; the ensuing debate clarified when each scheme answers which question~\cite{little2017using}. Leakage taxonomies~\cite{kaufman2012leakage,kapoor2023leakage} and analyses of cross-validation error at small $n$~\cite{varoquaux2018cross} explain why such errors persist. We add a quantitative link between the outcome's intraclass correlation, the person-specificity of features, the true effect size, and the resulting inflation.
 
-\textbf{Personalised next-day forecasting.} Multitask and personalised models predict tomorrow's mood, stress and health from wearable and phone data~\cite{taylor2020personalized}. Such work rarely reports persistence, the natural zero-parameter personalised reference for an autocorrelated target, which we make mandatory.
+\textit{Personalised next-day forecasting.} Multitask and personalised models predict tomorrow's mood, stress and health from wearable and phone data~\cite{taylor2020personalized}. Such work rarely reports persistence, the natural zero-parameter personalised reference for an autocorrelated target, which we make mandatory.
 
 %=====================================================================
 \section{Problem Setup and Method}\label{sec:setup}
-\textbf{Task taxonomy.} We distinguish (A)~acute laboratory detection, where the true effect is large; (B)~same-moment detection in the wild; and (C)~next-day forecasting in the wild. Every claim here concerns task~C. Let $y_{it}$ be participant $i$'s affect on day $t$ and $\mathbf{x}_{it}$ the features available at the end of day $t$. The target is $y_{i,t+1}$, using only calendar-adjacent pairs; with a same-day target, the self-report features (which include day-$t$ stress) would reduce the task to an identity map. A guard asserts that no feature correlates above 0.95 with the target.
+\textit{Task taxonomy.} We distinguish (A)~acute laboratory detection, where the true effect is large; (B)~same-moment detection in the wild; and (C)~next-day forecasting in the wild. Every claim here concerns task~C. Let $y_{it}$ be participant $i$'s affect on day $t$ and $\mathbf{x}_{it}$ the features available at the end of day $t$. The target is $y_{i,t+1}$, using only calendar-adjacent pairs; with a same-day target, the self-report features (which include day-$t$ stress) would reduce the task to an identity map. A guard asserts that no feature correlates above 0.95 with the target.
 
-\textbf{Baselines.} The \emph{majority} rule predicts the most frequent class; \emph{persistence} predicts $\hat{y}_{i,t+1}=y_{it}$ (class of today). Both have zero parameters.
+\textit{Baselines.} The majority rule predicts the most frequent class; persistence predicts $\hat{y}_{i,t+1}=y_{it}$ (class of today). Both have zero parameters.
 
 \subsection{Predictability budget}\label{sec:budget}
 We fit the random-intercept model
@@ -99,7 +94,7 @@ Six learners are evaluated: L2 logistic regression (LR), random forest (RF, 200 
 
 %=====================================================================
 \section{Experiments}\label{sec:exp}
-\textbf{Data.} \emph{SSAQS}~\cite{garciaceja2026ssaqs}: 35 undergraduates at two universities (Feb--Jul 2025), daily self-reported stress (0--100) and Fitbit Inspire~3 streams (HRV, sleep, SpO2, Fitbit stress score, activity, steps). After per-stream timezone resolution, removal of the SpO2 failure sentinel (19.3\% of 978k readings) and restriction to a common cohort, 31 participants and 2{,}053 next-day pairs remain; classes are Low/Medium/High at cut points 33/66 (57.9/27.5/14.6\%). \emph{LifeSnaps}~\cite{yfantidou2022lifesnaps}: Fitbit Sense data with a binary daily TENSE/ANXIOUS item (21.9\% positive); 49 participants and 1{,}992 pairs.
+\textit{Data.} SSAQS~\cite{garciaceja2026ssaqs}: 35 undergraduates at two universities (Feb--Jul 2025), daily self-reported stress (0--100) and Fitbit Inspire~3 streams (HRV, sleep, SpO2, Fitbit stress score, activity, steps). After per-stream timezone resolution, removal of the SpO2 failure sentinel (19.3\% of 978k readings) and restriction to a common cohort, 31 participants and 2{,}053 next-day pairs remain; classes are Low/Medium/High at cut points 33/66 (57.9/27.5/14.6\%). LifeSnaps~\cite{yfantidou2022lifesnaps}: Fitbit Sense data with a binary daily TENSE/ANXIOUS item (21.9\% positive); 49 participants and 1{,}992 pairs.
 
 \subsection{Persistence matches or beats every tuned model}\label{sec:res-baseline}
 \Cref{tab:level} reports the three-class level task. No learner exceeds persistence on MCC; the best wearable-only model is barely above the majority rule. A model reporting $\approx$0.65 accuracy on this task without a persistence row is largely reporting the autocorrelation of its target.
@@ -115,7 +110,7 @@ Six learners are evaluated: L2 logistic regression (LR), random forest (RF, 200 
 Method & Acc. & F1$_w$ & MCC \\
 \midrule
 Majority class (0 params) & 0.579 & 0.425 & 0.000 \\
-\rowcolor{contribbg} \textbf{Persistence (0 params)} & \textbf{0.666} & \textbf{0.667} & \textbf{0.414} \\
+Persistence (0 params) & 0.666 & 0.667 & 0.414 \\
 Best self-report (SVM-RBF) & 0.652 & 0.654 & 0.393 \\
 Best wearable (RF) & 0.510 & 0.488 & 0.080 \\
 Best multimodal (RF) & 0.657 & 0.654 & 0.390 \\
@@ -124,7 +119,7 @@ Best multimodal (RF) & 0.657 & 0.654 & 0.390 \\
 \end{table}
 
 \subsection{Wearable features degrade prediction}\label{sec:res-degrade}
-Persistence is constant, and so has no skill, on tasks defined by change. On next-day \emph{spike onset} (today $<67$, tomorrow $\ge 67$; $n=1{,}756$, 136 events), self-report LR reaches AUC 0.777, and adding wearables lowers it to 0.707 (DeLong $p<10^{-5}$); XGBoost (0.771$\rightarrow$0.730, $p=0.008$) and LightGBM (0.767$\rightarrow$0.735, $p=0.013$) agree. \Cref{fig:evidence}(b) shows the drop at every cut point from 55 to 80, significant at all seven ($p$ from 0.017 to $<10^{-5}$), while wearable-only AUC stays between 0.52 and 0.61. Four further checks agree. \emph{Ablation:} removing any wearable family \emph{raises} multimodal AUC (SpO2 $+0.017$, Fitbit stress $+0.010$, activity $+0.009$, sleep $+0.008$), whereas removing self-report costs $-0.055$. \emph{Coverage:} on complete-sensor days wearable-only AUC falls (0.592$\rightarrow$0.537), so missing data is not the cause. \emph{Heterogeneity:} wearables help 10 of 25 evaluable participants, median gain 0.000. \emph{Utility:} the multimodal model has positive net benefit only for threshold probabilities 0.04--0.195 and is net-harmful at 0.20. Signal does exist where persistence is blind (\cref{tab:trans}): self-report features predict all three pre-specified transition tasks, while wearables add nothing, and flagging the top 10\% of student-days captures 37.5\% of spikes (3.74$\times$ random).
+Persistence is constant, and so has no skill, on tasks defined by change. On next-day spike onset (today $<67$, tomorrow $\ge 67$; $n=1{,}756$, 136 events), self-report LR reaches AUC 0.777, and adding wearables lowers it to 0.707 (DeLong $p<10^{-5}$); XGBoost (0.771$\rightarrow$0.730, $p=0.008$) and LightGBM (0.767$\rightarrow$0.735, $p=0.013$) agree. \Cref{fig:evidence}(b) shows the drop at every cut point from 55 to 80, significant at all seven ($p$ from 0.017 to $<10^{-5}$), while wearable-only AUC stays between 0.52 and 0.61. Four further checks agree. Ablation: removing any wearable family raises multimodal AUC (SpO2 $+0.017$, Fitbit stress $+0.010$, activity $+0.009$, sleep $+0.008$), whereas removing self-report costs $-0.055$. Coverage: on complete-sensor days wearable-only AUC falls (0.592$\rightarrow$0.537), so missing data is not the cause. Heterogeneity: wearables help 10 of 25 evaluable participants, median gain 0.000. Utility: the multimodal model has positive net benefit only for threshold probabilities 0.04--0.195 and is net-harmful at 0.20. Signal does exist where persistence is blind (\cref{tab:trans}): self-report features predict all three pre-specified transition tasks, while wearables add nothing, and flagging the top 10\% of student-days captures 37.5\% of spikes (3.74$\times$ random).
 
 \begin{table}[t]
 \caption{Transition tasks (SSAQS, LOSO, AUC of the best learner per cell). Persistence is constant on these tasks, so its AUC is 0.500.}
@@ -136,9 +131,9 @@ Persistence is constant, and so has no skill, on tasks defined by change. On nex
 \toprule
 Task & $n$ & Base & Persist. & Self-rep. & Wear. & Multi. \\
 \midrule
-Spike onset & 1{,}756 & 7.7\% & 0.500 & \textbf{0.777} & 0.592 & 0.768 \\
-Direction & 2{,}053 & 46.8\% & 0.500 & \textbf{0.731} & 0.531 & 0.714 \\
-Recovery & 297 & 45.1\% & 0.500 & 0.749 & 0.627 & \textbf{0.765} \\
+Spike onset & 1{,}756 & 7.7\% & 0.500 & 0.777 & 0.592 & 0.768 \\
+Direction & 2{,}053 & 46.8\% & 0.500 & 0.731 & 0.531 & 0.714 \\
+Recovery & 297 & 45.1\% & 0.500 & 0.749 & 0.627 & 0.765 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -146,7 +141,7 @@ Recovery & 297 & 45.1\% & 0.500 & 0.749 & 0.627 & \textbf{0.765} \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_evidence.pdf}
-\caption{\textbf{(a)} Simulated cohorts (30 participants $\times$ 70 days, ICC 0.319): AUC under random 10-fold and LOSO against the true feature--outcome effect; the band is the inflation, $+0.108$ at zero effect and $+0.014$ at 1~SD. \textbf{(b)} SSAQS spike onset, LR under LOSO ($n$ from 1{,}625 to 1{,}883 pairs, 31 participants): multimodal AUC is below self-report at all seven thresholds; dotted line marks chance.}
+\caption{(a) Simulated cohorts (30 participants $\times$ 70 days, ICC 0.319): AUC under random 10-fold and LOSO against the true feature--outcome effect; the band is the inflation, $+0.108$ at zero effect and $+0.014$ at 1~SD. (b) SSAQS spike onset, LR under LOSO ($n$ from 1{,}625 to 1{,}883 pairs, 31 participants): multimodal AUC is below self-report at all seven thresholds; dotted line marks chance.}
 \label{fig:evidence}
 \end{figure}
 
@@ -163,9 +158,9 @@ In SSAQS, $\sigma_b^2=223.4$ and $\sigma_\varepsilon^2=446.6$ (ICC 0.333), with 
 \toprule
 Feature set & True & 10-fold & LOSO & Gap \\
 \midrule
-Real wearable features & -- & 0.824 & 0.568 & \textbf{+0.256} \\
+Real wearable features & -- & 0.824 & 0.568 & +0.256 \\
 Real, days shuffled in person & 0.500 & 0.772 & 0.595 & +0.177 \\
-Synthetic, identity only & 0.500 & 0.722 & 0.515 & \textbf{+0.207} \\
+Synthetic, identity only & 0.500 & 0.722 & 0.515 & +0.207 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -198,13 +193,13 @@ Persistence MCC vs.\ best & 0.414 vs.\ 0.393 & 0.240 vs.\ 0.224 \\
 
 %=====================================================================
 \section{Discussion and Reporting Standard}\label{sec:discussion}
-\textbf{What the results do and do not show.} The identity-leakage result is a \emph{sufficiency} argument: participant-mixing validation can produce results in the published range from features with no signal. It does not show that any particular published study is spurious; that requires re-running each study on its own data. Nor do we claim wearables are useless for affect: in task~A they work, and both protocols say so.
+\textit{What the results do and do not show.} The identity-leakage result is a sufficiency argument: participant-mixing validation can produce results in the published range from features with no signal. It does not show that any particular published study is spurious; that requires re-running each study on its own data. Nor do we claim wearables are useless for affect: in task~A they work, and both protocols say so.
 
-\textbf{Statistical resolution.} With 136 spike events, a DeLong comparison has 13.5\% power for a true $+0.01$ AUC gain and 86.5\% for $+0.03$, so differences below about 0.03 AUC cannot be resolved at this cohort size. A personalised hierarchical model we explored gained $+0.025$ AUC ($p=0.0096$) but was worse per participant and would not survive correction across the roughly 50 comparisons run; we therefore do not claim it.
+\textit{Statistical resolution.} With 136 spike events, a DeLong comparison has 13.5\% power for a true $+0.01$ AUC gain and 86.5\% for $+0.03$, so differences below about 0.03 AUC cannot be resolved at this cohort size. A personalised hierarchical model we explored gained $+0.025$ AUC ($p=0.0096$) but was worse per participant and would not survive correction across the roughly 50 comparisons run; we therefore do not claim it.
 
-\textbf{Reporting standard.} For any affect-prediction study we recommend reporting: (1)~a persistence baseline; (2)~a majority-class baseline; (3)~subject-wise validation; (4)~the outcome's ICC, which bounds what a protocol error can manufacture; (5)~the minimum detectable effect; and (6)~MCC, AUC and average precision rather than accuracy alone. All six checks, including an identity-leakage test that flags a 10-fold-minus-LOSO AUC gap above 0.15, are implemented in our open package (link withheld for review).
+\textit{Reporting standard.} For any affect-prediction study we recommend reporting: (1)~a persistence baseline; (2)~a majority-class baseline; (3)~subject-wise validation; (4)~the outcome's ICC, which bounds what a protocol error can manufacture; (5)~the minimum detectable effect; and (6)~MCC, AUC and average precision rather than accuracy alone. All six checks, including an identity-leakage test that flags a 10-fold-minus-LOSO AUC gap above 0.15, are implemented in our open package (link withheld for review).
 
-\textbf{Limitations.} Both cohorts use consumer Fitbit devices without electrodermal activity, so whether research-grade physiology forecasts next-day affect remains open; we found no public dataset that combines EDA, longitudinal in-the-wild sampling, daily self-report and enough participants for LOSO. LifeSnaps measures affect with a binary item, so the replication is conceptual rather than exact, and cohorts of 31 and 49 participants limit resolution, as quantified above.
+\textit{Limitations.} Both cohorts use consumer Fitbit devices without electrodermal activity, so whether research-grade physiology forecasts next-day affect remains open; we found no public dataset that combines EDA, longitudinal in-the-wild sampling, daily self-report and enough participants for LOSO. LifeSnaps measures affect with a binary item, so the replication is conceptual rather than exact, and cohorts of 31 and 49 participants limit resolution, as quantified above.
 
 %=====================================================================
 \section{Conclusion}\label{sec:conclusion}

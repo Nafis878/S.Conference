@@ -15,10 +15,10 @@
 \definecolor{vw}{HTML}{D9D9D9}  % day-to-day share
 \tikzset{
   day/.style={minimum size=2.3mm, inner sep=0pt, draw=white, line width=0.35pt},
-  hdr/.style={font=\bfseries\footnotesize, text=ink, anchor=west},
+  hdr/.style={font=\footnotesize, text=ink, anchor=west},
   lbl/.style={font=\scriptsize, text=ink},
   sml/.style={font=\scriptsize, text=mute},
-  box/.style={rounded corners=2pt, draw=#1, line width=0.6pt, fill=#1!6},
+  box/.style={rounded corners=2pt, draw=#1, line width=0.6pt, fill=white},
   node/.style={rounded corners=2pt, draw=ink!60, fill=white, font=\scriptsize, align=center, inner sep=2.2pt, minimum height=5.2mm},
   flow/.style={-{Stealth[length=1.6mm]}, line width=0.7pt},
 }
@@ -53,8 +53,8 @@
   \fill[vb] (0,0) rectangle (18.0,3.4);
   \fill[va] (18.0,0) rectangle (23.6,3.4);
   \fill[vw] (23.6,0) rectangle (54,3.4);
-  \node[font=\scriptsize\bfseries, text=white] at (9.0,1.7) {33.3};
-  \node[font=\scriptsize\bfseries, text=white] at (20.8,1.7) {10.4};
+  \node[font=\scriptsize, text=white] at (9.0,1.7) {33.3};
+  \node[font=\scriptsize, text=white] at (20.8,1.7) {10.4};
   \node[font=\scriptsize, text=ink] at (38.8,1.7) {56.3};
   \node[sml, text=vb, anchor=north west] at (-0.3,-0.2) {between-person};
   \node[sml, text=va, anchor=north west] at (17.6,-0.2) {autocorr.};
@@ -79,8 +79,8 @@
 \node[sml, text=kf, below=0.4mm of id2] {test person seen in training};
 % outcome box
 \node[box=kf, anchor=north west, align=left, font=\scriptsize, text width=53mm, inner sep=2pt] at (0,-5.8) {%
-  Real wearable features: \textbf{AUC 0.824}\\
-  Identity-only features (true 0.500): \textbf{AUC 0.722}};
+  Real wearable features: AUC 0.824\\
+  Identity-only features (true 0.500): AUC 0.722};
 \end{scope}
 
 %================= (c) SUBJECT-WISE =================
@@ -96,13 +96,13 @@
 \node[node, draw=lo, line width=0.6pt] (f3) at (7.5,4.0) {wearable\\features};
 \node[node, draw=lo!50, text=mute, dashed, right=6.5mm of f3] (id3) {identity\\unknown};
 \node[node, draw=lo!50, text=mute, dashed, right=5.5mm of id3] (m3) {typical level\\unavailable};
-\draw[flow, lo] (f3) -- (id3) node[midway, font=\small\bfseries, text=vb] {$\times$};
+\draw[flow, lo] (f3) -- (id3) node[midway, font=\small, text=vb] {$\times$};
 \draw[flow, lo!40, dashed] (id3) -- (m3);
 \node[sml, text=lo, below=0.4mm of id3] {between-person share unreachable};
 \node[box=lo, anchor=north west, align=left, font=\scriptsize, text width=53mm, inner sep=2pt] at (0,-5.8) {%
-  Same real wearable features: \textbf{AUC 0.568}\\
-  Identity-only features: \textbf{AUC 0.515}\\
-  Persistence (``tomorrow $=$ today''): \textbf{MCC 0.414}};
+  Same real wearable features: AUC 0.568\\
+  Identity-only features: AUC 0.515\\
+  Persistence (``tomorrow $=$ today''): MCC 0.414};
 \end{scope}
 
 % separators
