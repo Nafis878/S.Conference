@@ -1,0 +1,112 @@
+% Figure 1: identity-leakage mechanism schematic (compiled standalone -> fig_mechanism.pdf)
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{mathptmx}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,decorations.pathreplacing}
+\definecolor{pA}{HTML}{5FA683}  % participant 1
+\definecolor{pB}{HTML}{E0B040}  % participant 2
+\definecolor{pC}{HTML}{C9789F}  % participant 3
+\definecolor{pD}{HTML}{7C93AE}  % participant 4 (held out under LOSO)
+\definecolor{kf}{HTML}{D9822B}  % participant-mixing (k-fold) -- same hue as Fig. 2
+\definecolor{lo}{HTML}{2F5C8A}  % subject-wise (LOSO) -- same hue as Fig. 2
+\definecolor{ink}{HTML}{222222}
+\definecolor{mute}{HTML}{8A8A8A}
+\definecolor{vb}{HTML}{B9472E}  % between-person share
+\definecolor{va}{HTML}{6E6E6E}  % autocorrelation share
+\definecolor{vw}{HTML}{D9D9D9}  % day-to-day share
+\tikzset{
+  day/.style={minimum size=2.3mm, inner sep=0pt, draw=white, line width=0.35pt},
+  hdr/.style={font=\bfseries\footnotesize, text=ink, anchor=west},
+  lbl/.style={font=\scriptsize, text=ink},
+  sml/.style={font=\scriptsize, text=mute},
+  box/.style={rounded corners=2pt, draw=#1, line width=0.6pt, fill=#1!6},
+  node/.style={rounded corners=2pt, draw=ink!60, fill=white, font=\scriptsize, align=center, inner sep=2.2pt, minimum height=5.2mm},
+  flow/.style={-{Stealth[length=1.6mm]}, line width=0.7pt},
+}
+% one participant row of n days; #1 = y, #2 = colour, #3 = first col, #4 = last col, #5 = x offset
+\newcommand{\drow}[5]{\foreach \i in {#3,...,#4}{\node[day, fill=#2] at ($(#5,0)+(\i*2.45mm,#1)$) {};}}
+% a row whose days are split train/test by a pattern; test days hatched with white dot
+\newcommand{\tst}[3]{\node[day, fill=#3!45, draw=#3, line width=0.5pt] at ($(#1)+(#2*2.45mm,0)$) {};}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+
+%================= (a) THE DATA =================
+\node[hdr] at (0,29.5) {\textbf{a}\hspace{1.2mm}Daily records carry a person fingerprint};
+% four participants x 12 days
+\foreach \c/\y/\n in {pA/24/P1, pB/20.6/P2, pC/17.2/P3, pD/13.8/P4}{
+  \node[lbl, anchor=east] at (2.0,\y) {\n};
+  \foreach \i in {1,...,12}{\node[day, fill=\c] at ($(1.3,\y)+(\i*2.45mm,0)$) {};}
+}
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, ink!60] (3.2,11.9) -- (31.6,11.9)
+  node[midway, below=2.5pt, lbl] {participant-days (features $\mathbf{x}_{it}$, stress $y_{i,t+1}$)};
+% fingerprint chain
+\node[node] (f) at (7.5,4.0) {wearable\\features};
+\node[node, right=4.5mm of f] (id) {who the\\participant is};
+\node[node, right=4.5mm of id] (m) {their typical\\stress level};
+\draw[flow, ink!70] (f) -- (id);
+\draw[flow, ink!70] (id) -- (m);
+\node[sml, below=0.4mm of f]  {resting HR, steps, sleep};
+\node[sml, below=0.4mm of m]  {between-person share};
+% variance budget bar
+\begin{scope}[shift={(0,-13.0)}]
+  \node[lbl, anchor=west] at (0,5.3) {Daily stress variance, \% (SSAQS, ICC $=0.33$)};
+  \fill[vb] (0,0) rectangle (18.0,3.4);
+  \fill[va] (18.0,0) rectangle (23.6,3.4);
+  \fill[vw] (23.6,0) rectangle (54,3.4);
+  \node[font=\scriptsize\bfseries, text=white] at (9.0,1.7) {33.3};
+  \node[font=\scriptsize\bfseries, text=white] at (20.8,1.7) {10.4};
+  \node[font=\scriptsize, text=ink] at (38.8,1.7) {56.3};
+  \node[sml, text=vb, anchor=north west] at (-0.3,-0.2) {between-person};
+  \node[sml, text=va, anchor=north west] at (17.6,-0.2) {autocorr.};
+  \node[sml, anchor=north west] at (29.5,-0.2) {unexplained day-to-day};
+\end{scope}
+
+%================= (b) PARTICIPANT-MIXING =================
+\begin{scope}[shift={(61,0)}]
+\node[hdr, text=kf] at (0,29.5) {\textbf{\color{ink}b}\hspace{1.2mm}Random $k$-fold: same people train and test};
+\foreach \c/\y/\pat in {pA/24/{3,8,11}, pB/20.6/{2,6,10}, pC/17.2/{4,7,12}, pD/13.8/{1,5,9}}{
+  \foreach \i in {1,...,12}{\node[day, fill=\c] at ($(1.3,\y)+(\i*2.45mm,0)$) {};}
+  \foreach \j in \pat {\node[day, fill=white, draw=\c, line width=0.7pt] at ($(1.3,\y)+(\j*2.45mm,0)$) {};}
+}
+\node[sml, anchor=west] at (33.5,22.3) {filled: train};
+\node[sml, anchor=west] at (33.5,18.9) {open: test};
+% route
+\node[node, draw=kf, line width=0.6pt] (f2) at (7.5,4.0) {wearable\\features};
+\node[node, draw=kf, line width=0.6pt, right=4.5mm of f2] (id2) {identity\\recognised};
+\node[node, draw=kf, line width=0.6pt, right=4.5mm of id2] (m2) {typical level\\recalled};
+\draw[flow, kf] (f2) -- (id2);
+\draw[flow, kf] (id2) -- (m2);
+\node[sml, text=kf, below=0.4mm of id2] {test person seen in training};
+% outcome box
+\node[box=kf, anchor=north west, align=left, font=\scriptsize, text width=53mm, inner sep=2pt] at (0,-5.8) {%
+  Real wearable features: \textbf{AUC 0.824}\\
+  Identity-only features (true 0.500): \textbf{AUC 0.722}};
+\end{scope}
+
+%================= (c) SUBJECT-WISE =================
+\begin{scope}[shift={(122,0)}]
+\node[hdr, text=lo] at (0,29.5) {\textbf{\color{ink}c}\hspace{1.2mm}Leave-one-subject-out: test person unseen};
+\foreach \c/\y in {pA/24, pB/20.6, pC/17.2}{
+  \foreach \i in {1,...,12}{\node[day, fill=\c] at ($(1.3,\y)+(\i*2.45mm,0)$) {};}
+}
+\foreach \i in {1,...,12}{\node[day, fill=white, draw=pD, line width=0.7pt] at ($(1.3,13.8)+(\i*2.45mm,0)$) {};}
+\node[sml, anchor=west] at (33.5,22.3) {train: P1--P3};
+\node[sml, anchor=west] at (33.5,13.8) {test: P4};
+% broken route
+\node[node, draw=lo, line width=0.6pt] (f3) at (7.5,4.0) {wearable\\features};
+\node[node, draw=lo!50, text=mute, dashed, right=6.5mm of f3] (id3) {identity\\unknown};
+\node[node, draw=lo!50, text=mute, dashed, right=5.5mm of id3] (m3) {typical level\\unavailable};
+\draw[flow, lo] (f3) -- (id3) node[midway, font=\small\bfseries, text=vb] {$\times$};
+\draw[flow, lo!40, dashed] (id3) -- (m3);
+\node[sml, text=lo, below=0.4mm of id3] {between-person share unreachable};
+\node[box=lo, anchor=north west, align=left, font=\scriptsize, text width=53mm, inner sep=2pt] at (0,-5.8) {%
+  Same real wearable features: \textbf{AUC 0.568}\\
+  Identity-only features: \textbf{AUC 0.515}\\
+  Persistence (``tomorrow $=$ today''): \textbf{MCC 0.414}};
+\end{scope}
+
+% separators
+\draw[ink!15, line width=0.5pt] (58.5,-17) -- (58.5,31);
+\draw[ink!15, line width=0.5pt] (119.5,-17) -- (119.5,31);
+\end{tikzpicture}
+\end{document}
